@@ -101,6 +101,53 @@
   .kpi.blue .n{ color:var(--blue); }
   .kpi-note{ font-size:.72rem; color:var(--muted); margin:9px 4px 0; }
 
+  /* ── 근무 타이머 ── */
+  .work{
+    position:relative; overflow:hidden; margin-top:16px;
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:14px 16px 13px; box-shadow:var(--shadow);
+  }
+  .work::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(135deg, rgba(217,107,74,.10), rgba(90,140,107,.07) 58%, rgba(74,121,166,.10));
+  }
+  .work > *{ position:relative; z-index:1; }
+  .work-head{ display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+  .work-badge{ font-size:.74rem; font-weight:800; padding:3px 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent); letter-spacing:-.01em; }
+  .work-phase{ font-size:.72rem; font-weight:700; color:var(--muted); background:var(--chip); border-radius:999px; padding:3px 8px; }
+  .work-week{ font-size:.7rem; color:var(--muted); margin-left:auto; white-space:nowrap; }
+  .work-main{ margin-top:8px; }
+  .work-label{ font-size:.74rem; font-weight:700; color:var(--muted); }
+  .work-num{ margin-top:1px; font-size:.9rem; font-weight:700; color:var(--ink-2); font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+  .work-num .d{ font-size:1.62rem; font-weight:800; color:var(--ink); letter-spacing:-.045em; font-variant-numeric:tabular-nums; }
+  .work-num.msg{ font-size:1.02rem; font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1.35; }
+  .work-sub{ margin-top:2px; font-size:.735rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .work-bar{
+    position:relative; height:11px; margin-top:11px; border-radius:999px;
+    background:var(--chip); border:1px solid var(--line); overflow:hidden;
+  }
+  .work-fill{
+    position:absolute; left:0; top:0; bottom:0; width:0; border-radius:999px;
+    background:linear-gradient(90deg, var(--accent), #eda47a); transition:width .45s linear;
+  }
+  .work-lunchband{
+    position:absolute; top:0; bottom:0; left:33.333%; width:11.111%;
+    background:repeating-linear-gradient(45deg, rgba(90,140,107,.28) 0 3px, transparent 3px 7px);
+    pointer-events:none;
+  }
+  .work-scale{ display:flex; justify-content:space-between; margin-top:5px; font-size:.66rem; color:var(--muted); }
+  .work-foot{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:7px; }
+  .work-pct{ font-size:.73rem; font-weight:800; color:var(--accent); white-space:nowrap; }
+  .work-tip{ font-size:.74rem; color:var(--muted); text-align:right; word-break:keep-all; line-height:1.45; }
+  .work.state-live .work-badge{ background:var(--accent-soft); color:var(--accent); }
+  .work.state-lunch .work-badge{ background:var(--green-soft); color:var(--green); }
+  .work.state-final .work-badge{ background:var(--amber-soft); color:var(--amber); }
+  .work.state-final .work-fill{ background:linear-gradient(90deg, var(--amber), #e8bd7d); }
+  .work.state-before .work-badge{ background:var(--blue-soft); color:var(--blue); }
+  .work.state-done .work-badge, .work.state-off .work-badge{ background:var(--green-soft); color:var(--green); }
+  .work.state-done .work-fill{ background:var(--green); }
+  @media (max-width:520px){ .work-week{ display:none; } .work-num .d{ font-size:1.45rem; } }
+
   /* ── toolbar ── */
   .toolbar{ position:sticky; top:0; z-index:30; margin-top:18px; padding:8px 0 10px; background:var(--bg); }
   .tabs{ display:flex; gap:7px; overflow-x:auto; padding:2px 2px 4px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
@@ -287,6 +334,28 @@
     </div>
     <div class="urgent" id="urgent"></div>
   </header>
+
+  <section class="work" id="work" aria-label="근무·퇴근 타이머">
+    <div class="work-head">
+      <span class="work-badge" id="workBadge">⏰ 근무 중</span>
+      <span class="work-phase" id="workPhase">오전 근무</span>
+      <span class="work-week">월~금 09:00 – 18:00 · 점심 12:00 – 13:00</span>
+    </div>
+    <div class="work-main">
+      <div class="work-label" id="workLabel">퇴근까지</div>
+      <div class="work-num" id="workNum">--</div>
+      <div class="work-sub" id="workSub">오늘 09:00 출근 · 18:00 퇴근</div>
+    </div>
+    <div class="work-bar" id="workBar" role="progressbar" aria-label="오늘 근무 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="work-lunchband" aria-hidden="true"></span>
+      <span class="work-fill" id="workFill"></span>
+    </div>
+    <div class="work-scale"><span>09:00</span><span>점심시간</span><span>18:00</span></div>
+    <div class="work-foot">
+      <span class="work-pct" id="workPct">0% 지남</span>
+      <span class="work-tip" id="workTip">오늘 하루도 천천히, 같이 가요.</span>
+    </div>
+  </section>
 
   <section class="kpis" aria-label="요약">
     <div class="kpi orange">
@@ -1025,6 +1094,154 @@
     document.getElementById("memoStatus").textContent = "메모를 지웠어요";
     toast("메모를 지웠어요");
   });
+
+  /* ─────────────── 근무 타이머 (월~금 09:00~18:00) ─────────────── */
+
+  (function initWork() {
+    var box = document.getElementById("work");
+    if (!box) return;
+    var elBadge = document.getElementById("workBadge"),
+        elPhase = document.getElementById("workPhase"),
+        elNum   = document.getElementById("workNum"),
+        elLabel = document.getElementById("workLabel"),
+        elSub   = document.getElementById("workSub"),
+        elFill  = document.getElementById("workFill"),
+        elBar   = document.getElementById("workBar"),
+        elPct   = document.getElementById("workPct"),
+        elTip   = document.getElementById("workTip");
+
+    var START = 9 * 3600, END = 18 * 3600, LUNCH_S = 12 * 3600, LUNCH_E = 13 * 3600;
+    var DOW = ["일", "월", "화", "수", "목", "금", "토"];
+
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function units(ms) {
+      var t = Math.max(0, Math.floor(ms / 1000));
+      var h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+      return '<span class="d">' + pad(h) + '</span>시간 <span class="d">' + pad(m) +
+        '</span>분 <span class="d">' + pad(s) + "</span>초";
+    }
+    function clock(ms) {
+      var t = Math.max(0, Math.floor(ms / 1000));
+      return pad(Math.floor(t / 3600)) + ":" + pad(Math.floor((t % 3600) / 60)) + ":" + pad(t % 60);
+    }
+    function humanHMS(ms) {
+      var t = Math.max(0, Math.floor(ms / 1000));
+      var d = Math.floor(t / 86400), h = Math.floor((t % 86400) / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+      return (d > 0 ? d + "일 " : "") + pad(h) + "시간 " + pad(m) + "분 " + pad(s) + "초";
+    }
+    function nextWorkStart(now) {
+      for (var i = 0; i < 8; i++) {
+        var c = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, 9, 0, 0, 0);
+        var w = c.getDay();
+        if (w >= 1 && w <= 5 && c.getTime() > now.getTime()) return c;
+      }
+      return null;
+    }
+    function state(s) { box.className = "work state-" + s; }
+    function setPct(p) {
+      elFill.style.width = p.toFixed(2) + "%";
+      elBar.setAttribute("aria-valuenow", String(Math.round(p)));
+      elPct.textContent = Math.round(p) + "% 지남";
+    }
+
+    function refresh() {
+      var now = new Date();
+      var dow = now.getDay();
+      var secs = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      var nw = nextWorkStart(now);
+
+      /* 주말 */
+      if (dow === 0 || dow === 6) {
+        state("off");
+        elBadge.textContent = "🌿 주말 휴식 중";
+        elPhase.textContent = "주말";
+        elLabel.textContent = "오늘은 쉬는 날";
+        elNum.className = "work-num msg";
+        elNum.innerHTML = "🌿 주말 휴식 중";
+        elSub.textContent = nw
+          ? "다음 출근은 " + DOW[nw.getDay()] + "요일 09:00 (" + (nw.getMonth() + 1) + "/" + nw.getDate() + ")"
+          : "월요일에 다시 만나요";
+        setPct(0);
+        elPct.textContent = "쉬는 중";
+        elTip.textContent = "충전하는 날 — 다음 주에 챙길 일은 월요일에 같이 봐요.";
+        return;
+      }
+
+      /* 출근 전 */
+      if (secs < START) {
+        state("before");
+        elBadge.textContent = "🌅 출근 전";
+        elPhase.textContent = DOW[dow] + "요일";
+        elLabel.textContent = "출근까지";
+        elNum.className = "work-num";
+        elNum.innerHTML = units(nw.getTime() - now.getTime());
+        elSub.textContent = "오늘 09:00 출근 · 18:00 퇴근";
+        setPct(0);
+        elTip.textContent = "출근 전 10분 — 오늘 입을 옷과 챙길 것만 미리 두면 아침이 편해요.";
+        return;
+      }
+
+      /* 퇴근 후 */
+      if (secs >= END) {
+        state("done");
+        elBadge.textContent = "🎉 퇴근 완료!";
+        elPhase.textContent = "퇴근";
+        elLabel.textContent = "오늘 근무 끝";
+        elNum.className = "work-num msg";
+        elNum.innerHTML = "🎉 퇴근 완료! 오늘도 고생했어요";
+        elSub.textContent = nw
+          ? "다음 출근까지 " + humanHMS(nw.getTime() - now.getTime()) + " (" + DOW[nw.getDay()] + "요일 09:00)"
+          : "";
+        setPct(100);
+        elTip.textContent = "이제 푹 쉬어요. 내일 첫 할 일 하나만 머리에 두면 충분해요.";
+        return;
+      }
+
+      /* 근무 중 */
+      var p = ((secs - START) / (END - START)) * 100;
+      var elapsed = clock((secs - START) * 1000);
+      setPct(p);
+      elLabel.textContent = "퇴근까지";
+      elNum.className = "work-num";
+      elNum.innerHTML = units((END - secs) * 1000);
+
+      if (secs >= LUNCH_S && secs < LUNCH_E) {
+        state("lunch");
+        elBadge.textContent = "🍱 점심시간!";
+        elPhase.textContent = DOW[dow] + "요일 · 점심";
+        elSub.textContent = "점심 끝까지 " + clock((LUNCH_E - secs) * 1000) + " · 출근 후 " + elapsed;
+        elTip.textContent = "점심엔 화면에서 잠깐 벗어나 10분만 걸어 보세요.";
+      } else if (secs < LUNCH_S) {
+        state("live");
+        elBadge.textContent = "⏰ 오전 근무 중";
+        elPhase.textContent = DOW[dow] + "요일 · 오전";
+        elSub.textContent = "점심까지 " + clock((LUNCH_S - secs) * 1000) + " · 18:00 퇴근";
+        elTip.textContent = secs < 11 * 3600
+          ? "하루 시작 — 오늘 꼭 끝낼 일 3개만 적어 두면 훨씬 가벼워져요."
+          : "집중이 제일 잘 되는 시간이에요. 제일 어려운 일부터 해 보세요.";
+      } else if (secs < 17 * 3600) {
+        state("live");
+        elBadge.textContent = "⏰ 오후 근무 중";
+        elPhase.textContent = DOW[dow] + "요일 · 오후";
+        elSub.textContent = "출근 후 " + elapsed + " · 18:00 퇴근";
+        elTip.textContent = secs < 15 * 3600
+          ? "점심 직후엔 가벼운 정리·답장부터 시작하면 흐름이 빨리 붙어요."
+          : "3시엔 물 한 잔, 어깨 한 번 펴기 — 오후가 길어져요.";
+      } else {
+        state("final");
+        elBadge.textContent = "🔥 막판 스퍼트! 곧 퇴근";
+        elPhase.textContent = DOW[dow] + "요일 · 마무리";
+        elSub.textContent = "출근 후 " + elapsed + " · 18:00 퇴근";
+        elTip.textContent = "마무리 타임 — 내일 첫 할 일 하나만 메모해 두고 정리해요.";
+      }
+    }
+
+    refresh();
+    setInterval(refresh, 1000);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) refresh();
+    });
+  })();
 
   /* ─────────────── 시작 ─────────────── */
 
