@@ -148,6 +148,32 @@
   .work.state-done .work-fill{ background:var(--green); }
   @media (max-width:520px){ .work-week{ display:none; } .work-num .d{ font-size:1.45rem; } }
 
+  /* ── 응모·당첨 현황 ── */
+  .entry-line{ margin:9px 4px 0; display:flex; flex-wrap:wrap; gap:4px 9px; font-size:.745rem; color:var(--muted); }
+  .entry-line b{ color:var(--ink-2); font-variant-numeric:tabular-nums; }
+  .entry-line .nx{ color:var(--accent); font-weight:700; }
+  .entry-panel{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:13px 15px 4px; margin-bottom:10px; box-shadow:var(--shadow); }
+  .entry-head{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; padding-bottom:7px; }
+  .entry-head h3{ margin:0; font-size:.92rem; letter-spacing:-.02em; }
+  .entry-sum{ margin-left:auto; font-size:.72rem; font-weight:700; color:var(--muted); }
+  .entry-row{ display:grid; grid-template-columns:22px minmax(0,1fr) auto auto; gap:8px 9px; align-items:center; padding:9px 0; border-top:1px dashed var(--line); }
+  .entry-em{ font-size:.95rem; line-height:1; }
+  .entry-name{ font-size:.845rem; font-weight:700; letter-spacing:-.01em; word-break:keep-all; line-height:1.35; }
+  .entry-meta{ font-size:.725rem; color:var(--muted); margin-top:2px; font-variant-numeric:tabular-nums; }
+  .entry-set{ display:flex; gap:4px; flex:none; }
+  .entry-set button{ font:inherit; font-size:.7rem; font-weight:800; padding:5px 8px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--muted); cursor:pointer; white-space:nowrap; }
+  .entry-set button:hover{ border-color:#d5c9bd; color:var(--ink-2); }
+  .entry-set button[aria-pressed="true"][data-result="win"]{ background:var(--green); border-color:var(--green); color:#fff; }
+  .entry-set button[aria-pressed="true"][data-result="lose"]{ background:var(--chip); border-color:var(--muted); color:var(--ink-2); }
+  @media (max-width:600px){
+    .entry-row{ grid-template-columns:20px minmax(0,1fr); }
+    .entry-row .badge{ grid-column:2; justify-self:start; }
+    .entry-set{ grid-column:2; }
+  }
+  .badge.win{ background:var(--green-soft); color:var(--green); }
+  .badge.lose{ background:transparent; color:var(--muted); box-shadow:inset 0 0 0 1px var(--line); }
+  .card.win-glow{ border-color:var(--green); box-shadow:0 0 0 2px var(--green-soft), 0 6px 18px rgba(90,140,107,.12); }
+
   /* ── toolbar ── */
   .toolbar{ position:sticky; top:0; z-index:30; margin-top:18px; padding:8px 0 10px; background:var(--bg); }
   .tabs{ display:flex; gap:7px; overflow-x:auto; padding:2px 2px 4px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
@@ -380,6 +406,7 @@
     </div>
   </section>
   <p class="kpi-note">‘참고’ 카드와 비어 있는 추적 항목은 진행/완료 집계에서 빠져요. 탭 숫자는 ‘일’ 개수예요.</p>
+  <div class="entry-line" id="entryLine"></div>
 
   <div class="toolbar">
     <div class="tabs" id="tabs" role="tablist" aria-label="카테고리"></div>
@@ -421,7 +448,7 @@
 
   <footer class="foot">
     <div>상태·일정은 <b>2026년 12월 1일 23:40</b>에 확인된 내용만 담았어요. 바뀐 게 있으면 알려 주세요.</div>
-    <div>체크·메모·추가한 할 일은 이 브라우저(localStorage)에만 저장되고 밖으로 나가지 않아요.</div>
+    <div>체크·메모·추가한 할 일·응모 결과는 이 브라우저(localStorage)에만 저장되고 밖으로 나가지 않아요.</div>
     <div class="sig">🐾 몽이가 예서 님을 위해 정리했어요</div>
   </footer>
 </div>
@@ -509,9 +536,11 @@
       emoji: "🏛",
       title: "국민연금공단 OX 퀴즈",
       status: "done",
-      badge: "응모 완료",
+      applied: true,
+      badge: "응모 완료 · 발표 대기",
+      announce: "2026-12-31T17:00:00+09:00",
+      announceLabel: "12/31(목) 17:00",
       summary: "3문항 모두 O로 답하고 응모를 마쳤어요. 편의점 기프티콘 15명, 12/31 17:00 발표입니다.",
-      deadlineLabel: "12/31 17:00 발표",
       details: [
         "응모기간 2026-11-09 09:00 ~ 12-31 23:30 (이벤트 원페이지에는 12-25로도 적혀 있었어요).",
         "제출 정보: 이름 심예서 · 휴대폰 010-7109-2937 · 이메일 slieooe177@gmail.com",
@@ -528,9 +557,11 @@
       emoji: "🌿",
       title: "청정하남 12월 독자퀴즈",
       status: "done",
-      badge: "응모 완료",
+      applied: true,
+      badge: "응모 완료 · 발표 대기",
+      announceNote: "마감 후 발표(추첨)",
       summary: "‘어린이영어’ 정답으로 응모를 마쳤어요. 응모 마감은 12/12입니다.",
-      deadlineLabel: "~12/12 마감",
+      deadline: "2026-12-12T23:59:00+09:00",
       details: [
         "문제: ‘하남시 ○○○○○도서관’ → 정답 <b>어린이영어</b>",
         "응모기간 2026-11-20 ~ 12-12",
@@ -547,10 +578,11 @@
       emoji: "🧶",
       title: "무신사 체험단 · 효지 카라 레이어드 크롭 니트",
       status: "todo",
-      badge: "신청 대기",
+      badge: "신청 링크 전달",
       summary: "신청 링크만 전달드린 상태예요. 12/7 23:59 마감이라 신청할지 정해 주세요.",
       deadline: "2026-12-07T23:59:00+09:00",
-      announce: "2026-12-09",
+      announce: "2026-12-09T12:00:00+09:00",
+      announceLabel: "12/9(수)",
       chips: ["LV.2 이상", "모집 5명"],
       details: [
         "상품: 효지(HYOJINORIKO) 26FW 워셔블 카라 레이어드 브이넥 크롭 니트 (블랙·딥차콜, M·L)",
@@ -570,10 +602,11 @@
       emoji: "🧥",
       title: "무신사 체험단 · 와이케이 배색 퍼 후드 집업",
       status: "todo",
-      badge: "신청 대기",
+      badge: "신청 링크 전달",
       summary: "신청 링크만 전달드린 상태예요. 12/7 23:59 마감이라 신청할지 정해 주세요.",
       deadline: "2026-12-07T23:59:00+09:00",
-      announce: "2026-12-09",
+      announce: "2026-12-09T12:00:00+09:00",
+      announceLabel: "12/9(수)",
       chips: ["LV.2 이상", "모집 5명"],
       details: [
         "상품: 와이케이 하트 크로스 배색 퍼 후드 집업 (아이보리)",
@@ -669,7 +702,8 @@
     checks: "yeseo-care-checks-v1",
     tasks: "yeseo-care-tasks-v1",
     memo: "yeseo-care-memo-v1",
-    ui: "yeseo-care-ui-v1"
+    ui: "yeseo-care-ui-v1",
+    results: "yeseo-care-results-v1"
   };
 
   function load(key, fallback) {
@@ -688,7 +722,8 @@
     hideDone: false,
     checks: load(KEY.checks, {}),
     tasks: load(KEY.tasks, []),
-    memo: load(KEY.memo, "")
+    memo: load(KEY.memo, ""),
+    results: load(KEY.results, {})
   };
   var savedUi = load(KEY.ui, {});
   if (savedUi && typeof savedUi.cat === "string") state.cat = savedUi.cat;
@@ -696,6 +731,7 @@
   if (!state.checks || typeof state.checks !== "object") state.checks = {};
   if (!Array.isArray(state.tasks)) state.tasks = [];
   if (typeof state.memo !== "string") state.memo = "";
+  if (!state.results || typeof state.results !== "object") state.results = {};
 
   var openIds = {};
   var CUSTOM_TASKS = [];
@@ -737,6 +773,20 @@
   function effectiveDone(item) {
     if (item.status === "info" || item.status === "empty") return false;
     return isChecked(item.id, item);
+  }
+  /* 응모 결과(당첨/미당첨) — 사용자가 직접 기록 */
+  function resultOf(id) {
+    var r = state.results[id];
+    return (r === "win" || r === "lose") ? r : "";
+  }
+  function entryBadge(item) {
+    var r = resultOf(item.id);
+    if (r === "win") return { text: "🎉 당첨", cls: "win" };
+    if (r === "lose") return { text: "미당첨", cls: "lose" };
+    return { text: item.badge, cls: item.applied ? "doing" : item.status };
+  }
+  function entryTitle(item) {
+    return item.title.indexOf(" · ") >= 0 ? item.title.split(" · ").pop() : item.title;
   }
 
   var toastTimer = null;
@@ -838,7 +888,13 @@
       out.push('<span class="chip' + (hot ? " hot" : "") + '">' +
         (hot ? "⏰ " : "") + "마감 " + fd(item.deadline) + " · " + ddayText(item.deadline) + "</span>");
     }
-    if (item.announce) out.push('<span class="chip">발표 ' + fd(item.announce) + "</span>");
+    if (item.announce) {
+      var an = daysUntil(item.announce);
+      var hotA = an !== null && an >= 0 && an <= 7;
+      out.push('<span class="chip' + (hotA ? " hot" : "") + '">' + (hotA ? "📣 " : "") +
+        "발표 " + (item.announceLabel || fd(item.announce)) + " · " + ddayText(item.announce) + "</span>");
+    }
+    if (item.announceNote) out.push('<span class="chip">' + esc(item.announceNote) + "</span>");
     (item.chips || []).forEach(function (c) { out.push('<span class="chip">' + esc(c) + "</span>"); });
     if (item.deadlineLabel) out.push('<span class="chip">' + esc(item.deadlineLabel) + "</span>");
     return out.length ? '<div class="chips">' + out.join("") + "</div>" : "";
@@ -854,6 +910,13 @@
         return '<a class="link' + (l.primary ? "" : " ghost") + '" href="' + esc(l.url) +
           '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + " ↗</a>";
       }).join("") + "</div>");
+    }
+    if (item.cat === "event" && (item.applied || item.announce || item.announceNote)) {
+      var r = resultOf(item.id);
+      var txt = r === "win" ? "🎉 당첨으로 기록했어요"
+        : r === "lose" ? "미당첨으로 기록했어요"
+        : "아직 결과 전 — 발표를 기다리는 중이에요";
+      parts.push('<div class="note-line">응모 결과: ' + esc(txt) + "</div>");
     }
     if (item.mine) {
       parts.push('<div class="note-line">내가 추가한 할 일이에요. ' +
@@ -872,8 +935,12 @@
     if (item.status === "empty") classes.push("is-empty");
     if (openIds[item.id]) classes.push("open");
 
-    var badgeClass = item.mine ? "mine" : item.status;
+    var res = item.cat === "event" ? resultOf(item.id) : "";
+    if (res === "win") classes.push("win-glow");
+    var badgeClass = item.mine ? "mine" : (res || item.status);
     var badgeText = done && item.status !== "done" ? "완료" : item.badge;
+    if (res === "win") badgeText = "당첨 🎉";
+    if (res === "lose") badgeText = "미당첨";
 
     var checkHtml = locked
       ? '<span class="check-slot" aria-hidden="true"></span>'
@@ -933,9 +1000,73 @@
       "</section>";
   }
 
+  function eventItems() {
+    return ITEMS.filter(function (i) { return i.cat === "event"; });
+  }
+
+  function renderEntryLine() {
+    var el = document.getElementById("entryLine");
+    if (!el) return;
+    var evs = eventItems();
+    var applied = evs.filter(function (i) { return i.applied; }).length;
+    var wait = evs.filter(function (i) { return !resultOf(i.id); }).length;
+    var win = evs.filter(function (i) { return resultOf(i.id) === "win"; }).length;
+    var lose = evs.filter(function (i) { return resultOf(i.id) === "lose"; }).length;
+    var next = evs.filter(function (i) { return i.announce && !resultOf(i.id); })
+      .map(function (i) { return { item: i, d: daysUntil(i.announce) }; })
+      .filter(function (x) { return x.d !== null && x.d >= 0; })
+      .sort(function (a, b) { return a.d - b.d; })[0];
+    var out = ['<span>🎁 이벤트 <b>' + evs.length + "</b>건</span>",
+      "<span>응모 완료 <b>" + applied + "</b></span>",
+      "<span>발표 대기 <b>" + wait + "</b></span>",
+      "<span>당첨 <b>" + win + "</b></span>",
+      "<span>미당첨 <b>" + lose + "</b></span>"];
+    if (next) {
+      out.push('<span class="nx">다음 발표 ' + esc(fd(next.item.announce)) + " (" + esc(ddayText(next.item.announce)) + ")</span>");
+    }
+    el.innerHTML = out.join("");
+  }
+
+  function entriesPanelHtml(list) {
+    var evs = list.filter(function (i) { return i.cat === "event"; });
+    if (!evs.length) return "";
+    var wait = evs.filter(function (i) { return !resultOf(i.id); }).length;
+    var win = evs.filter(function (i) { return resultOf(i.id) === "win"; }).length;
+    var rows = evs.map(function (i) {
+      var r = resultOf(i.id);
+      var b = entryBadge(i);
+      var meta;
+      if (i.announce) {
+        meta = "발표 " + (i.announceLabel || fd(i.announce)) + " · " + ddayText(i.announce);
+      } else if (i.announceNote) {
+        meta = i.announceNote;
+      } else {
+        meta = "발표 일정 미정";
+      }
+      if (i.deadline) meta = "마감 " + fd(i.deadline) + " · " + meta;
+      return '<div class="entry-row">' +
+        '<span class="entry-em" aria-hidden="true">' + i.emoji + "</span>" +
+        '<div><div class="entry-name">' + esc(entryTitle(i)) + "</div>" +
+        '<div class="entry-meta">' + esc(meta) + "</div></div>" +
+        '<span class="badge ' + b.cls + '">' + esc(b.text) + "</span>" +
+        '<div class="entry-set">' +
+          '<button type="button" data-result="win" data-id="' + esc(i.id) + '" aria-pressed="' + (r === "win" ? "true" : "false") + '" title="당첨으로 기록">당첨 🎉</button>' +
+          '<button type="button" data-result="lose" data-id="' + esc(i.id) + '" aria-pressed="' + (r === "lose" ? "true" : "false") + '" title="미당첨으로 기록">미당첨</button>' +
+        "</div>" +
+        "</div>";
+    }).join("");
+    return '<div class="entry-panel">' +
+      '<div class="entry-head"><h3>🎁 응모 현황 &amp; 당첨 발표</h3>' +
+        '<span class="entry-sum">발표 대기 ' + wait + " · 당첨 " + win + "</span></div>" +
+      rows +
+      '<div class="note-line">당첨·미당첨 버튼을 누르면 이 브라우저에 기록돼요. 한 번 더 누르면 지워져요.</div>' +
+      "</div>";
+  }
+
   function render() {
     renderKpis();
     renderUrgent();
+    renderEntryLine();
 
     /* 탭 */
     var tabsEl = document.getElementById("tabs");
@@ -975,6 +1106,7 @@
         html += '<section class="group" data-group="' + catId + '">' +
           '<div class="group-head"><h2>' + catEmoji(catId) + " " + catLabel(catId) + "</h2>" +
           '<span class="count">' + group.length + "</span></div>" +
+          (catId === "event" ? entriesPanelHtml(group) : "") +
           group.map(cardHtml).join("") + "</section>";
       });
       if (state.cat === "all") {
@@ -1019,6 +1151,20 @@
   });
 
   document.getElementById("list").addEventListener("click", function (e) {
+    var rb = e.target.closest ? e.target.closest("[data-result]") : null;
+    if (rb) {
+      var rid = rb.getAttribute("data-id");
+      var kind = rb.getAttribute("data-result");
+      if (state.results[rid] === kind) delete state.results[rid];
+      else state.results[rid] = kind;
+      save(KEY.results, state.results);
+      render();
+      toast(state.results[rid]
+        ? (kind === "win" ? "당첨으로 기록했어요 🎉" : "미당첨으로 기록했어요")
+        : "응모 결과 기록을 지웠어요");
+      return;
+    }
+
     var del = e.target.closest ? e.target.closest("[data-del]") : null;
     if (del) {
       var delId = del.getAttribute("data-del");
