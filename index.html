@@ -671,6 +671,7 @@
       deadline: "2026-12-02T10:00:00+09:00",
       urgentPin: true,
       urgentIcon: "📞",
+      urgentLabel: "교토 파출소 유실물 전화",
       urgentWhen: "오늘 10:00",
       urgentNote: "몽이가 일본어로 대신 전화해서 결과를 바로 알려드려요. 예서 님이 하실 일은 없어요.",
       summary: "오늘(12/2 수) 오전 10:00에 몽이가 교토 파출소로 일본어 전화를 걸어요. 분실한 핑크색 iPhone 13이 아직 보관 중인지 확인하고 결과를 바로 알려드립니다.",
@@ -1257,9 +1258,9 @@
     }
     var first = cands[0];
     var same = cands.filter(function (c) { return c.item.deadline === first.item.deadline; });
-    var label = same.length > 1
+    var label = first.item.urgentLabel || (same.length > 1
       ? first.item.title.split(" · ")[0] + " " + same.length + "건"
-      : first.item.title;
+      : first.item.title);
     var extra = first.item.urgentNote || (first.days < 0
       ? "마감일이 지났어요. 계속 볼지 정해 주세요."
       : "신청할지 정해 주시면 바로 진행할게요.");
