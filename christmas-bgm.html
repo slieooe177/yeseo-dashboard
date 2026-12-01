@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>잔잔한 크리스마스 · 10시간 힐링 BGM</title>
+<meta name="description" content="가사 없는 잔잔한 크리스마스 BGM. 100% 실시간 생성음, 저작권 걱정 0%.">
+<meta name="theme-color" content="#050912">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081120'/%3E%3Cpath d='M32 12l4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z' fill='%23f0d9a8'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#eaf1ff;
+  --muted:#93a7c4;
+  --dim:#6d7f99;
+  --line:rgba(255,255,255,.10);
+  --line-soft:rgba(255,255,255,.06);
+  --gold:#e9cb96;
+  --gold-soft:rgba(233,203,150,.18);
+  --warm:#ffc9a0;
+  --mint:#a9e3c6;
+  --glass:rgba(12,20,34,.62);
+  --panel:rgba(255,255,255,.032);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  background:#050912;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+#sky{position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(1100px 780px at 18% -8%, rgba(36,66,112,.50), transparent 62%),
+    radial-gradient(920px 720px at 88% 4%, rgba(26,76,66,.42), transparent 60%),
+    radial-gradient(1200px 900px at 50% 112%, rgba(22,34,62,.72), transparent 62%),
+    linear-gradient(180deg,#04070f 0%, #07101c 44%, #050b13 100%);
+}
+#fx{position:fixed;inset:0;z-index:1;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.7'/></svg>");
+}
+.wrap{position:relative;z-index:3;min-height:100dvh;display:flex;justify-content:center}
+.card{
+  position:relative;width:min(560px,100%);
+  padding:calc(14px + env(safe-area-inset-top)) 18px calc(12px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:10px;
+}
+@media (min-width:760px){
+  .wrap{align-items:center;padding:18px 24px}
+  .card{min-height:0;padding:26px 30px 22px;border-radius:30px;
+    background:linear-gradient(180deg, rgba(16,26,44,.72), rgba(10,17,29,.66));
+    border:1px solid var(--line);
+    box-shadow:0 40px 120px rgba(0,0,0,.60), inset 0 1px 0 rgba(255,255,255,.07);
+    -webkit-backdrop-filter:blur(26px) saturate(125%);backdrop-filter:blur(26px) saturate(125%);
+    gap:16px;
+  }
+}
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 0}
+.brand{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.brand i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(233,203,150,.9)}
+.mark{font-size:11.5px;letter-spacing:.06em;color:rgba(233,203,150,.62);font-family:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR",serif}
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:0;position:relative}
+.orn{width:24px;height:24px;display:block;margin:0 auto 7px;color:var(--gold);opacity:.9;
+  filter:drop-shadow(0 0 14px rgba(233,203,150,.45));animation:twinkle 7s ease-in-out infinite}
+h1{margin:0;font-family:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:clamp(23px,6.6vw,31px);font-weight:400;letter-spacing:.02em;line-height:1.25;
+  background:linear-gradient(180deg,#fbf6ec 0%,#e6dccb 55%,#c9bda7 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{margin:7px 0 0;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+/* ---------- now playing ---------- */
+.now{padding:12px 14px 11px;border-radius:18px;border:1px solid var(--line-soft);
+  background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
+  transition:border-color .5s ease, background .8s ease}
+.now.switching{border-color:rgba(233,203,150,.34)}
+.now-top{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--dim);flex:0 0 auto;transition:.4s}
+.playing .dot{background:var(--mint);box-shadow:0 0 10px rgba(169,227,198,.85);animation:breathe 3.4s ease-in-out infinite}
+.theme-name{font-size:14.5px;letter-spacing:.02em;color:#f0f4fb;flex:1;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.theme-no{font-size:10.5px;color:var(--dim);letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.chords{display:flex;gap:6px;flex-wrap:wrap}
+.chord{flex:1 1 0;min-width:0;text-align:center;padding:7px 4px;border-radius:10px;
+  font-size:12.5px;letter-spacing:.03em;color:#9fb0c9;font-variant-numeric:tabular-nums;
+  border:1px solid transparent;background:rgba(255,255,255,.035);transition:all .45s ease}
+.chord.on{color:#0a1220;background:linear-gradient(180deg,#f3e3c4,#e0c493);
+  border-color:rgba(255,255,255,.35);box-shadow:0 6px 20px rgba(233,203,150,.22);font-weight:600}
+.bar{margin-top:11px;height:2px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:2px;
+  background:linear-gradient(90deg,rgba(233,203,150,.35),rgba(255,226,181,.95));transition:width .3s linear}
+/* ---------- transport ---------- */
+.transport{display:flex;align-items:center;justify-content:center;gap:24px;padding:0}
+.time-col{flex:1;min-width:0}
+.time-col.right{text-align:right}
+.tlabel{display:block;font-size:9.5px;letter-spacing:.18em;color:var(--dim);margin-bottom:3px}
+.tval{font-size:15px;letter-spacing:.02em;color:#dfe8f6;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.tval.dim{color:#8798b0}
+.playwrap{position:relative;width:108px;height:108px;flex:0 0 auto;display:grid;place-items:center}
+.arc{position:absolute;inset:0;width:108px;height:108px;transform:rotate(-90deg)}
+.arc .track{fill:none;stroke:rgba(255,255,255,.075);stroke-width:1.5}
+.arc .prog{fill:none;stroke:url(#arcGrad);stroke-width:2.4;stroke-linecap:round;
+  stroke-dasharray:351.86;stroke-dashoffset:351.86;transition:stroke-dashoffset .35s linear}
+.play{position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 34% 26%, #31536e 0%, #1a3047 48%, #0e1b2a 100%);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 14px 38px rgba(0,0,0,.55), 0 0 46px rgba(96,158,214,.14), inset 0 1px 0 rgba(255,255,255,.15);
+  transition:transform .22s ease, box-shadow .4s ease;
+}
+.play:active{transform:scale(.955)}
+.play .ico{width:27px;height:27px;fill:#eef5ff;display:block;transition:opacity .2s}
+.play .ico-pause{display:none}
+.playing .play .ico-play{display:none}
+.playing .play .ico-pause{display:block}
+.play::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(233,203,150,.16);
+  opacity:0;transition:opacity .5s}
+.playing .play::after{opacity:1;animation:halo 4.6s ease-in-out infinite}
+.play:focus-visible{outline:2px solid rgba(233,203,150,.75);outline-offset:4px}
+/* ---------- limits ---------- */
+.limits{display:flex;gap:6px}
+.limits button{flex:1;padding:8px 0;border-radius:11px;font-size:12px;color:#9fb0c9;
+  border:1px solid var(--line-soft);background:rgba(255,255,255,.028);transition:.25s}
+.limits button.on{color:#0b1322;background:linear-gradient(180deg,#f0ddba,#dcc08c);font-weight:600;
+  border-color:rgba(255,255,255,.28)}
+/* ---------- next theme ---------- */
+.nextrow{display:flex;align-items:center;gap:10px}
+.btn-next{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 12px;border-radius:12px;font-size:12.5px;color:#d3dfef;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.25s}
+.btn-next:hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.18)}
+.btn-next:active{transform:scale(.985)}
+.btn-next svg{width:13px;height:13px;fill:none;stroke:#e9cb96;stroke-width:1.6}
+.dots{display:flex;gap:5px}
+.dots button{width:22px;height:22px;border-radius:50%;font-size:9px;color:#7e90a8;
+  border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);transition:.25s;
+  font-variant-numeric:tabular-nums}
+.dots button.on{color:#0b1322;background:#e3c998;border-color:#e3c998}
+/* ---------- mixer ---------- */
+.mixer{display:flex;flex-direction:column;gap:5px}
+.mxhead{display:flex;align-items:baseline;justify-content:space-between;padding:0 3px 2px}
+.mxhead span:first-child{font-size:9.5px;letter-spacing:.2em;color:var(--dim)}
+.mxhead span:last-child{font-size:10px;color:#6c7d95}
+.layer{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 10px;
+  padding:7px 11px 4px;border-radius:13px;border:1px solid var(--line-soft);
+  background:rgba(255,255,255,.026);transition:.35s}
+.layer.off{opacity:.42}
+.tog{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:14px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);transition:.25s}
+.tog[aria-pressed="false"]{background:transparent;filter:grayscale(1)}
+.nm{font-size:12.5px;color:#dbe6f4;letter-spacing:.01em}
+.pct{font-size:10.5px;color:#8597b0;font-variant-numeric:tabular-nums;min-width:30px;text-align:right}
+.layer input[type=range]{grid-column:1/-1;width:100%;height:18px;margin:0;background:transparent;
+  -webkit-appearance:none;appearance:none}
+.layer input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;
+  background:linear-gradient(90deg,rgba(233,203,150,.85) 0%,rgba(233,203,150,.85) var(--p,50%),rgba(255,255,255,.10) var(--p,50%),rgba(255,255,255,.10) 100%)}
+.layer input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;
+  background:#f6ead4;margin-top:-5px;box-shadow:0 1px 7px rgba(0,0,0,.6),0 0 0 3px rgba(233,203,150,.12)}
+.layer input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:rgba(255,255,255,.12)}
+.layer input[type=range]::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:#f6ead4}
+.fxline{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:7px;
+  margin-top:-2px}
+.fxline span{font-size:9.5px;letter-spacing:.1em;color:#77889f}
+.sw{width:30px;height:16px;border-radius:9px;background:rgba(255,255,255,.12);position:relative;transition:.3s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#cfdcec;transition:.3s}
+.sw[aria-pressed="true"]{background:rgba(233,203,150,.55)}
+.sw[aria-pressed="true"]::after{left:16px;background:#fff6e6}
+/* ---------- footer ---------- */
+.badge{margin-top:0;display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:8px 10px;border-radius:11px;border:1px dashed rgba(233,203,150,.20);
+  background:rgba(233,203,150,.045);font-size:10px;letter-spacing:.045em;color:rgba(233,203,150,.80);text-align:center}
+.badge svg{width:11px;height:11px;flex:0 0 auto;stroke:rgba(233,203,150,.9);fill:none;stroke-width:1.6}
+.foot{text-align:center;font-size:9.5px;letter-spacing:.06em;color:#4e5d73;padding-top:2px}
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  z-index:12;padding:9px 16px;border-radius:999px;font-size:11.5px;letter-spacing:.03em;
+  background:rgba(18,28,44,.94);border:1px solid rgba(233,203,150,.28);color:#f0e3c9;
+  opacity:0;pointer-events:none;transition:opacity .4s ease, transform .4s ease;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes twinkle{0%,100%{opacity:.55;transform:rotate(0deg) scale(1)}50%{opacity:1;transform:rotate(8deg) scale(1.06)}}
+@keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes halo{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.045);opacity:.95}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
+@media (min-width:760px){
+  .mixer{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .mxhead{grid-column:1/-1;padding-bottom:0}
+  .layer[data-k="fire"]{grid-column:1/-1}
+  .layer[data-k="fire"] .fxline{justify-content:flex-start}
+  .card{max-height:calc(100dvh - 40px);overflow:auto}
+}
+@media (max-height:830px){.foot{display:none}}
+@media (max-height:700px){
+  .hero{padding:0}
+  h1{font-size:23px}
+  .orn{width:20px;height:20px;margin-bottom:6px}
+  .playwrap{width:104px;height:104px}
+  .play{width:82px;height:82px}
+  .arc{width:104px;height:104px}
+}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<canvas id="fx"></canvas>
+<div class="grain"></div>
+
+<div class="wrap">
+<main class="card" id="card">
+
+  <header class="top">
+    <span class="brand"><i></i>Christmas Ambient</span>
+    <span class="mark">@예서</span>
+  </header>
+
+  <section class="hero">
+    <svg class="orn" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2.2l1.86 6.23 6.44.06-5.19 3.83 1.94 6.2L12 14.66l-5.05 3.86 1.94-6.2L3.7 8.49l6.44-.06z"
+            fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+    </svg>
+    <h1>잔잔한 크리스마스</h1>
+    <p class="sub">가사 없는 10시간 · 실시간 생성음</p>
+  </section>
+
+  <section class="now" id="nowPanel">
+    <div class="now-top">
+      <span class="dot"></span>
+      <span class="theme-name" id="themeName">눈 내리는 고요한 밤</span>
+      <span class="theme-no" id="themeNo">01 / 06</span>
+    </div>
+    <div class="chords" id="chords"></div>
+    <div class="bar"><i id="barFill"></i></div>
+  </section>
+
+  <section class="transport">
+    <div class="time-col">
+      <span class="tlabel">경과</span>
+      <span class="tval" id="tElapsed">00:00:00</span>
+    </div>
+    <div class="playwrap">
+      <svg class="arc" viewBox="0 0 118 118" aria-hidden="true">
+        <defs>
+          <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f3e3c4"/>
+            <stop offset="100%" stop-color="#d9b273"/>
+          </linearGradient>
+        </defs>
+        <circle class="track" cx="59" cy="59" r="56"/>
+        <circle class="prog" id="arcProg" cx="59" cy="59" r="56"/>
+      </svg>
+      <button class="play" id="playBtn" type="button" aria-label="재생">
+        <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2c0-.9 1-1.5 1.8-1L19 10.9c.8.5.8 1.7 0 2.2L9.8 19.8c-.8.5-1.8-.1-1.8-1z"/></svg>
+        <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.3"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.3"/></svg>
+      </button>
+    </div>
+    <div class="time-col right">
+      <span class="tlabel">남은 시간</span>
+      <span class="tval dim" id="tRemain">10:00:00</span>
+    </div>
+  </section>
+
+  <div class="limits" id="limits">
+    <button type="button" data-sec="36000" class="on">10시간</button>
+    <button type="button" data-sec="10800">3시간</button>
+    <button type="button" data-sec="3600">1시간</button>
+    <button type="button" data-sec="1800">30분</button>
+    <button type="button" data-sec="0">무한</button>
+  </div>
+
+  <div class="nextrow">
+    <button class="btn-next" id="nextBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M12 6.5l5.5 5.5L12 17.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      다음 분위기로 전환
+    </button>
+    <div class="dots" id="dots" role="group" aria-label="테마 선택"></div>
+  </div>
+
+  <section class="mixer" id="mixer">
+    <div class="mxhead"><span>SOUND LAYERS</span><span>레이어별 볼륨</span></div>
+
+    <div class="layer" data-k="piano">
+      <button class="tog" type="button" aria-pressed="true" aria-label="피아노 켜기/끄기"><span>🎹</span></button>
+      <span class="nm">따뜻한 펠트 피아노</span>
+      <span class="pct" data-pct>72</span>
+      <input type="range" min="0" max="100" value="72" aria-label="펠트 피아노 볼륨">
+    </div>
+
+    <div class="layer" data-k="bell">
+      <button class="tog" type="button" aria-pressed="true" aria-label="오르골 켜기/끄기"><span>🔔</span></button>
+      <span class="nm">잔잔한 오르골 · 첼레스타</span>
+      <span class="pct" data-pct>46</span>
+      <input type="range" min="0" max="100" value="46" aria-label="오르골 볼륨">
+    </div>
+
+    <div class="layer" data-k="pad">
+      <button class="tog" type="button" aria-pressed="true" aria-label="웜 패드 켜기/끄기"><span>☁️</span></button>
+      <span class="nm">포근한 웜 패드</span>
+      <span class="pct" data-pct>54</span>
+      <input type="range" min="0" max="100" value="54" aria-label="웜 패드 볼륨">
+    </div>
+
+    <div class="layer" data-k="fire">
+      <button class="tog" type="button" aria-pressed="true" aria-label="벽난로 켜기/끄기"><span>🔥</span></button>
+      <span class="nm">벽난로 · 겨울밤 앰비언스</span>
+      <span class="pct" data-pct>50</span>
+      <input type="range" min="0" max="100" value="50" aria-label="벽난로 볼륨">
+      <span class="fxline"><span>은은한 겨울 바람</span>
+        <button class="sw" id="windSw" type="button" aria-pressed="true" aria-label="겨울 바람 켜기/끄기"></button>
+      </span>
+    </div>
+  </section>
+
+  <div class="badge">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.4-2.9 8.3-7 9.8-4.1-1.5-7-5.4-7-9.8V6z" stroke-linejoin="round"/><path d="M9.2 12.2l2 2 3.6-3.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    100% 실시간 생성음 · 가사 없음 · 저작권 걱정 0%
+  </div>
+  <div class="foot">Web Audio API · 오프라인에서도 동작 · 이어폰 권장</div>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+'use strict';
+
+/* ═══════════════════════════ helpers ═══════════════════════════ */
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const rand = (a, b) => a + Math.random() * (b - a);
+const irand = (a, b) => Math.floor(rand(a, b + 1));
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const chance = (p) => Math.random() < p;
+const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+const NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const noteName = (m) => NOTE_NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
+
+/* ═══════════════════════════ themes ═══════════════════════════ */
+const THEMES = [
+  { name: '눈 내리는 고요한 밤', bpm: 62, chords: [
+    { label: 'Cmaj7', notes: [48, 55, 59, 64, 67] },
+    { label: 'Am9',   notes: [45, 52, 55, 60, 64, 71] },
+    { label: 'Fmaj7', notes: [41, 48, 52, 57, 60, 64] },
+    { label: 'G6',    notes: [43, 50, 55, 59, 64, 67] }
+  ]},
+  { name: '벽난로 앞 핫초코', bpm: 66, chords: [
+    { label: 'Fmaj7', notes: [41, 48, 52, 57, 60, 64] },
+    { label: 'Em7',   notes: [40, 47, 52, 55, 59, 62] },
+    { label: 'Dm9',   notes: [38, 45, 50, 53, 57, 64] },
+    { label: 'Cmaj7', notes: [36, 43, 48, 52, 59, 64] }
+  ]},
+  { name: '자정의 트리 불빛', bpm: 60, chords: [
+    { label: 'Ebmaj7', notes: [39, 46, 51, 55, 58, 63] },
+    { label: 'Cm9',    notes: [36, 43, 48, 51, 55, 62] },
+    { label: 'Abmaj7', notes: [44, 51, 56, 60, 63, 67] },
+    { label: 'Bb6',    notes: [46, 53, 58, 62, 67, 70] }
+  ]},
+  { name: '겨울 새벽의 오르골', bpm: 64, chords: [
+    { label: 'Gmaj7', notes: [43, 50, 55, 59, 62, 66] },
+    { label: 'Em9',   notes: [40, 47, 52, 55, 59, 66] },
+    { label: 'Cmaj7', notes: [36, 43, 48, 52, 59, 64] },
+    { label: 'D6sus4',notes: [38, 45, 50, 55, 59, 62] }
+  ]},
+  { name: '포근한 홀리데이 재즈', bpm: 70, chords: [
+    { label: 'Dm9',   notes: [38, 45, 50, 53, 57, 64] },
+    { label: 'G13',   notes: [43, 50, 53, 59, 64, 69] },
+    { label: 'Cmaj9', notes: [36, 43, 48, 52, 59, 62] },
+    { label: 'A7alt', notes: [33, 40, 49, 55, 58, 63] }
+  ]},
+  { name: '별빛 아래 산책', bpm: 66, chords: [
+    { label: 'Bbmaj7', notes: [46, 50, 53, 57, 62, 65] },
+    { label: 'Gm9',    notes: [43, 50, 55, 58, 62, 69] },
+    { label: 'Ebmaj7', notes: [39, 46, 51, 55, 58, 63] },
+    { label: 'F6',     notes: [41, 48, 53, 57, 62, 65] }
+  ]}
+];
+
+// scale tones per theme (union of all chord tones) + playable register
+const ALL_PCS = {};
+THEMES.forEach((t) => {
+  const pcs = new Set();
+  t.chords.forEach((c) => c.notes.forEach((n) => pcs.add(((n % 12) + 12) % 12)));
+  t.pcs = Array.from(pcs).sort((a, b) => a - b);
+  const scale = [];
+  for (let m = 55; m <= 100; m++) if (t.pcs.indexOf(((m % 12) + 12) % 12) >= 0) scale.push(m);
+  t.scale = scale;
+});
+
+/* ═══════════════════════════ engine state ═══════════════════════════ */
+const AC = window.AudioContext || window.webkitAudioContext;
+const S = {
+  built: false,
+  playing: false,
+  ended: false,
+  ctx: null,
+  barNo: 0,
+  nextBarTime: 0,
+  barInTheme: 0,
+  themeIdx: 0,
+  themesBars: 24,
+  bpm: 62,
+  chordIdx: 0,
+  voicing: null,
+  chordLabel: 'Cmaj7',
+  chordStart: 0,
+  texture: 'arp',
+  lastTexture: '',
+  melodyIdx: 14,
+  pendingTheme: null,
+  limitSec: 10 * 3600,
+  elapsedBase: 0,
+  ctxBase: 0,
+  fadeArmed: false,
+  timeline: [],
+  crackleNext: 0,
+  themeChangedAt: 0
+};
+const E = {
+  master: null, tone: null, comp: null, hp: null, dry: null, revBus: null,
+  conv: null, revRet: null, analyser: null, pink: null, white: null,
+  pianoOut: null, bellOut: null, padOut: null, fireOut: null, windOut: null,
+  padFilter: null, delayIn: null, layerOn: { piano: true, bell: true, pad: true, fire: true },
+  windOn: true,
+  vols: { piano: 0.72, bell: 0.46, pad: 0.54, fire: 0.5 }
+};
+const MAXVOL = { piano: 0.98, bell: 0.80, pad: 0.50, fire: 0.58 };
+
+/* ═══════════════════════════ graph builders ═══════════════════════════ */
+function makeNoise(ctx, seconds, pink) {
+  const rate = ctx.sampleRate;
+  const len = Math.floor(rate * seconds);
+  const buf = ctx.createBuffer(2, len, rate);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = buf.getChannelData(ch);
+    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+    for (let i = 0; i < len; i++) {
+      const w = Math.random() * 2 - 1;
+      if (pink) {
+        b0 = 0.99886 * b0 + w * 0.0555179;
+        b1 = 0.99332 * b1 + w * 0.0750759;
+        b2 = 0.96900 * b2 + w * 0.1538520;
+        b3 = 0.86650 * b3 + w * 0.3104856;
+        b4 = 0.55000 * b4 + w * 0.5329522;
+        b5 = -0.7616 * b5 - w * 0.0168980;
+        d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11;
+        b6 = w * 0.115926;
+      } else {
+        d[i] = w;
+      }
+    }
+  }
+  return buf;
+}
+
+function makeIR(ctx, seconds, decay) {
+  const rate = ctx.sampleRate;
+  const len = Math.floor(rate * seconds);
+  const buf = ctx.createBuffer(2, len, rate);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = buf.getChannelData(ch);
+    let lp = 0;
+    for (let i = 0; i < len; i++) {
+      const t = i / len;
+      const n = Math.random() * 2 - 1;
+      lp = lp * 0.90 + n * 0.10;
+      const env = Math.pow(1 - t, decay);
+      d[i] = lp * env * 0.55;
+    }
+    // early reflections for a room, not a wash
+    for (let k = 0; k < 7; k++) {
+      const pos = Math.floor(rate * (0.010 + k * 0.019 + Math.random() * 0.008));
+      if (pos < len) d[pos] += (Math.random() < 0.5 ? -1 : 1) * (0.42 - k * 0.04);
+    }
+  }
+  return buf;
+}
+
+function buildGraph() {
+  const ctx = new AC({ latencyHint: 'playback' });
+  S.ctx = ctx;
+  const now = ctx.currentTime;
+
+  E.master = ctx.createGain(); E.master.gain.value = 0.0001;
+  E.fade = ctx.createGain(); E.fade.gain.value = 1;
+  E.comp = ctx.createDynamicsCompressor();
+  E.comp.threshold.value = -20; E.comp.knee.value = 26; E.comp.ratio.value = 3.2;
+  E.comp.attack.value = 0.012; E.comp.release.value = 0.42;
+  E.tone = ctx.createBiquadFilter();
+  E.tone.type = 'lowpass'; E.tone.frequency.value = 2850; E.tone.Q.value = 0.42;
+  E.hp = ctx.createBiquadFilter();
+  E.hp.type = 'highpass'; E.hp.frequency.value = 36; E.hp.Q.value = 0.5;
+  E.analyser = ctx.createAnalyser(); E.analyser.fftSize = 2048;
+  E.analyser.smoothingTimeConstant = 0.5;
+
+  E.hp.connect(E.tone); E.tone.connect(E.comp); E.comp.connect(E.master);
+  E.master.connect(E.fade); E.fade.connect(E.analyser); E.analyser.connect(ctx.destination);
+
+  E.dry = ctx.createGain(); E.dry.gain.value = 0.92; E.dry.connect(E.hp);
+
+  E.conv = ctx.createConvolver();
+  E.conv.normalize = true;
+  E.conv.buffer = makeIR(ctx, 3.8, 2.4);
+  E.revRet = ctx.createGain(); E.revRet.gain.value = 0.5;
+  E.revBus = ctx.createGain(); E.revBus.gain.value = 1;
+  E.revBus.connect(E.conv); E.conv.connect(E.revRet); E.revRet.connect(E.hp);
+
+  // layer outputs
+  E.pianoOut = ctx.createGain(); E.pianoOut.gain.value = Math.pow(E.vols.piano, 1.7) * MAXVOL.piano;
+  E.bellOut = ctx.createGain(); E.bellOut.gain.value = Math.pow(E.vols.bell, 1.7) * MAXVOL.bell;
+  E.padOut = ctx.createGain(); E.padOut.gain.value = Math.pow(E.vols.pad, 1.7) * MAXVOL.pad;
+  E.fireOut = ctx.createGain(); E.fireOut.gain.value = Math.pow(E.vols.fire, 1.7) * MAXVOL.fire;
+  E.windOut = ctx.createGain(); E.windOut.gain.value = Math.pow(E.vols.fire, 1.7) * MAXVOL.fire * 0.55;
+
+  const pianoSend = ctx.createGain(); pianoSend.gain.value = 0.55;
+  const bellSend = ctx.createGain(); bellSend.gain.value = 0.7;
+  const padSend = ctx.createGain(); padSend.gain.value = 0.62;
+  const fireSend = ctx.createGain(); fireSend.gain.value = 0.22;
+
+  E.pianoOut.connect(E.dry); E.pianoOut.connect(pianoSend); pianoSend.connect(E.revBus);
+  E.bellOut.connect(E.dry); E.bellOut.connect(bellSend); bellSend.connect(E.revBus);
+  E.padOut.connect(E.dry); E.padOut.connect(padSend); padSend.connect(E.revBus);
+  E.fireOut.connect(E.dry); E.fireOut.connect(fireSend); fireSend.connect(E.revBus);
+  E.windOut.connect(E.dry);
+
+  // pad filter + slow breathing LFO
+  E.padFilter = ctx.createBiquadFilter();
+  E.padFilter.type = 'lowpass'; E.padFilter.frequency.value = 900; E.padFilter.Q.value = 0.55;
+  E.padFilter.connect(E.padOut);
+  const padLfo = ctx.createOscillator(); padLfo.type = 'sine'; padLfo.frequency.value = 0.043;
+  const padLfoGain = ctx.createGain(); padLfoGain.gain.value = 280;
+  padLfo.connect(padLfoGain); padLfoGain.connect(E.padFilter.frequency);
+  padLfo.start(now);
+  const padLfo2 = ctx.createOscillator(); padLfo2.type = 'sine'; padLfo2.frequency.value = 0.071;
+  const padLfo2Gain = ctx.createGain(); padLfo2Gain.gain.value = 130;
+  padLfo2.connect(padLfo2Gain); padLfo2Gain.connect(E.padFilter.frequency);
+  padLfo2.start(now);
+
+  // bell shimmer delay
+  E.delayIn = ctx.createGain(); E.delayIn.gain.value = 0.32;
+  const delay = ctx.createDelay(1.2); delay.delayTime.value = 0.33;
+  const fb = ctx.createGain(); fb.gain.value = 0.33;
+  const dlp = ctx.createBiquadFilter(); dlp.type = 'lowpass'; dlp.frequency.value = 2400;
+  E.delayIn.connect(delay); delay.connect(dlp); dlp.connect(fb); fb.connect(delay);
+  dlp.connect(E.bellOut);
+
+  // noise sources
+  E.pink = makeNoise(ctx, 5, true);
+  E.white = makeNoise(ctx, 3, false);
+
+  // fireplace bed
+  const fire = ctx.createBufferSource(); fire.buffer = E.pink; fire.loop = true;
+  const fireLp = ctx.createBiquadFilter(); fireLp.type = 'lowpass'; fireLp.frequency.value = 470; fireLp.Q.value = 0.6;
+  const fireHp = ctx.createBiquadFilter(); fireHp.type = 'highpass'; fireHp.frequency.value = 60;
+  const fireBed = ctx.createGain(); fireBed.gain.value = 0.22;
+  fire.connect(fireHp); fireHp.connect(fireLp); fireLp.connect(fireBed); fireBed.connect(E.fireOut);
+  fire.start(now, rand(0, 3));
+
+  // ember hiss
+  const hiss = ctx.createBufferSource(); hiss.buffer = E.white; hiss.loop = true;
+  const hissBp = ctx.createBiquadFilter(); hissBp.type = 'bandpass'; hissBp.frequency.value = 3800; hissBp.Q.value = 0.7;
+  const hissG = ctx.createGain(); hissG.gain.value = 0.028;
+  hiss.connect(hissBp); hissBp.connect(hissG); hissG.connect(E.fireOut);
+  hiss.start(now, rand(0, 2));
+
+  // winter wind
+  const wind = ctx.createBufferSource(); wind.buffer = E.pink; wind.loop = true;
+  const windBp = ctx.createBiquadFilter(); windBp.type = 'bandpass'; windBp.frequency.value = 430; windBp.Q.value = 0.9;
+  const windG = ctx.createGain(); windG.gain.value = 0.5;
+  wind.connect(windBp); windBp.connect(windG); windG.connect(E.windOut);
+  wind.start(now, rand(0, 3));
+  const wl1 = ctx.createOscillator(); wl1.type = 'sine'; wl1.frequency.value = 0.037;
+  const wl1g = ctx.createGain(); wl1g.gain.value = 240;
+  wl1.connect(wl1g); wl1g.connect(windBp.frequency); wl1.start(now);
+  const wl2 = ctx.createOscillator(); wl2.type = 'sine'; wl2.frequency.value = 0.061;
+  const wl2g = ctx.createGain(); wl2g.gain.value = 0.22;
+  wl2.connect(wl2g); wl2g.connect(windG.gain); wl2.start(now);
+
+  S.built = true;
+  S.crackleNext = now + 0.4;
+}
+
+/* ═══════════════════════════ instruments ═══════════════════════════ */
+function panTo(dest, pan) {
+  const p = S.ctx.createStereoPanner ? S.ctx.createStereoPanner() : null;
+  if (p) { p.pan.value = clamp(pan, -1, 1); p.connect(dest); return p; }
+  return dest;
+}
+
+function piano(midi, when, vel, decay) {
+  if (!E.layerOn.piano) return;
+  const ctx = S.ctx;
+  const t = Math.max(when, ctx.currentTime + 0.002);
+  const f = mtof(midi);
+  const d = decay || clamp(6.4 - (midi - 45) * 0.055, 2.4, 7.4);
+  const det = rand(-4, 4);
+  const pan = panTo(E.pianoOut, rand(-0.42, 0.34));
+  const partials = [[1, 1], [2, 0.34], [3, 0.19], [4.02, 0.115], [5.04, 0.072], [6.08, 0.045], [7.15, 0.028]];
+  for (let i = 0; i < partials.length; i++) {
+    const mult = partials[i][0], amp = partials[i][1];
+    const o = ctx.createOscillator();
+    o.type = 'sine';
+    o.frequency.value = f * mult;
+    o.detune.value = det + (mult > 1 ? rand(-4, 4) : 0);
+    const g = ctx.createGain();
+    const atk = 0.016 + Math.random() * 0.010;
+    const peak = Math.max(0.0004, amp * vel * 0.44 / (1 + mult * 0.42));
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(peak, t + atk);
+    g.gain.exponentialRampToValueAtTime(Math.max(peak * 0.3, 0.0002), t + atk + 0.45);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(pan);
+    o.start(t); o.stop(t + d + 0.05);
+  }
+  // felt hammer touch
+  if (vel > 0.34) {
+    const n = ctx.createBufferSource(); n.buffer = E.white;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1100 + vel * 900;
+    const ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.linearRampToValueAtTime(0.020 * vel, t + 0.004);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+    n.connect(lp); lp.connect(ng); ng.connect(pan);
+    n.start(t, rand(0.1, 2.4), 0.12);
+  }
+}
+
+function bell(midi, when, vel) {
+  if (!E.layerOn.bell) return;
+  const ctx = S.ctx;
+  const t = Math.max(when, ctx.currentTime + 0.002);
+  const f = mtof(midi);
+  const pan = panTo(E.bellOut, rand(-0.65, 0.65));
+  const partials = [[1, 1, 3.2], [2.0, 0.34, 2.4], [2.76, 0.20, 1.7], [4.07, 0.09, 1.2], [5.42, 0.045, 0.8]];
+  for (let i = 0; i < partials.length; i++) {
+    const mult = partials[i][0], amp = partials[i][1], dcy = partials[i][2];
+    const o = ctx.createOscillator();
+    o.type = 'sine';
+    o.frequency.value = f * mult;
+    o.detune.value = rand(-3, 3);
+    const g = ctx.createGain();
+    const peak = amp * vel * 0.66;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(peak, t + 0.005 + Math.random() * 0.004);
+    g.gain.exponentialRampToValueAtTime(peak * 0.22, t + 0.28);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dcy);
+    o.connect(g); g.connect(pan);
+    o.start(t); o.stop(t + dcy + 0.05);
+  }
+  // sparkle transient through the shimmer delay
+  const n = ctx.createBufferSource(); n.buffer = E.white;
+  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f * 3.1; bp.Q.value = 2.2;
+  const ng = ctx.createGain();
+  ng.gain.setValueAtTime(0.0001, t);
+  ng.gain.linearRampToValueAtTime(0.05 * vel, t + 0.003);
+  ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+  n.connect(bp); bp.connect(ng); ng.connect(pan);
+  const dsent = ctx.createGain(); ng.connect(dsent); dsent.connect(E.delayIn);
+  n.start(t, rand(0.05, 2.2), 0.2);
+}
+
+function padChord(notes, when, dur) {
+  if (!E.layerOn.pad) return;
+  const ctx = S.ctx;
+  const t = Math.max(when, ctx.currentTime + 0.01);
+  const g = ctx.createGain();
+  const atk = rand(2.0, 3.0);
+  const rel = rand(3.0, 4.0);
+  const peak = 0.155;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(peak, t + atk);
+  g.gain.setValueAtTime(peak, t + Math.max(atk + 0.1, dur));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(atk + 0.1, dur) + rel);
+  g.connect(E.padFilter);
+  const sel = notes.slice(-4);
+  sel.forEach((m, i) => {
+    const f = mtof(m);
+    const pan = panTo(g, (i - (sel.length - 1) / 2) * 0.34);
+    const o1 = ctx.createOscillator(); o1.type = 'triangle'; o1.frequency.value = f;
+    o1.detune.value = rand(-7, -3);
+    const o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = f;
+    o2.detune.value = rand(3, 8);
+    const o3 = ctx.createOscillator(); o3.type = 'sine'; o3.frequency.value = f * 2;
+    o3.detune.value = rand(-5, 5);
+    const a1 = ctx.createGain(); a1.gain.value = 0.42;
+    const a2 = ctx.createGain(); a2.gain.value = 0.5;
+    const a3 = ctx.createGain(); a3.gain.value = 0.06;
+    o1.connect(a1); a1.connect(pan);
+    o2.connect(a2); a2.connect(pan);
+    o3.connect(a3); a3.connect(pan);
+    const stop = t + Math.max(atk + 0.1, dur) + rel + 0.1;
+    [o1, o2, o3].forEach((o) => { o.start(t); o.stop(stop); });
+  });
+}
+
+function crackle(t, strength) {
+  if (!E.layerOn.fire) return;
+  const ctx = S.ctx;
+  if (t < ctx.currentTime) return;
+  const n = ctx.createBufferSource(); n.buffer = E.white;
+  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
+  bp.frequency.value = rand(900, 3400); bp.Q.value = rand(0.8, 2.4);
+  const g = ctx.createGain();
+  const dur = rand(0.02, 0.09);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(strength, t + 0.003);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  n.connect(bp); bp.connect(g); g.connect(E.fireOut);
+  n.start(t, rand(0, 2.4), dur + 0.05);
+}
+
+/* ═══════════════════════════ harmony ═══════════════════════════ */
+function voiceChord(chord) {
+  let notes = chord.notes.slice();
+  if (chance(0.3) && notes.length > 4) notes.splice(irand(1, notes.length - 2), 1);
+  if (chance(0.38)) {
+    const i = irand(1, notes.length - 1);
+    notes[i] += 12;
+  }
+  if (chance(0.22)) notes[0] -= 12;
+  notes.sort((a, b) => a - b);
+  const out = [];
+  notes.forEach((n) => { if (n >= 31 && n <= 88 && out.indexOf(n) < 0) out.push(n); });
+  return out;
+}
+
+const TEXTURES = ['arp', 'arp', 'melody', 'melody', 'block', 'sparse', 'shimmer'];
+function chooseTexture() {
+  let t = pick(TEXTURES);
+  if (t === S.lastTexture && chance(0.6)) t = pick(TEXTURES);
+  S.lastTexture = t;
+  return t;
+}
+
+function nextMelody(theme) {
+  const sc = theme.scale;
+  const lo = 0, hi = sc.length - 1;
+  let idx = clamp(S.melodyIdx, lo, hi);
+  const steps = [-3, -2, -2, -1, -1, 1, 1, 1, 2, 2, 3, 4];
+  idx += pick(steps);
+  // drift back toward the middle of the register
+  const center = 11;
+  if (idx > center + 5) idx -= irand(1, 2);
+  if (idx < center - 4) idx += irand(1, 2);
+  idx = clamp(idx, 2, sc.length - 3);
+  S.melodyIdx = idx;
+  return sc[idx];
+}
+
+function leftHand(voicing, t, beat) {
+  const root = voicing[0];
+  piano(root, t + rand(-0.012, 0.016), rand(0.40, 0.50), rand(5.0, 7.0));
+  const r = Math.random();
+  if (r < 0.5) {
+    const fifth = voicing[1] !== undefined ? voicing[1] : root + 7;
+    piano(fifth, t + beat * 2 + rand(-0.02, 0.02), rand(0.20, 0.28), rand(4.0, 5.5));
+  } else if (r < 0.72) {
+    piano(root + 7, t + beat * 2.5 + rand(-0.02, 0.02), rand(0.16, 0.24), 4.2);
+  }
+}
+
+function rightHand(theme, voicing, t, beat, texture) {
+  const upper = voicing.slice(1);
+  if (!upper.length) return;
+  if (texture === 'arp') {
+    const pats = [
+      [0, 1, 1.5, 2, 3], [0, 0.5, 1, 1.5, 2, 2.5], [0, 1, 2, 3],
+      [0, 0.75, 1.5, 2.25], [0, 1.5, 2, 3], [0, 0.5, 1.25, 2, 3]
+    ];
+    const onsets = pick(pats);
+    const up = chance(0.5);
+    let k = 0;
+    onsets.forEach((b) => {
+      const n = upper[up ? k % upper.length : (upper.length - 1 - (k % upper.length))];
+      k++;
+      const vel = rand(0.24, 0.40) * (b === 0 ? 1.15 : 1);
+      piano(n, t + b * beat + rand(-0.02, 0.022), vel, rand(3.6, 5.6));
+    });
+  } else if (texture === 'melody') {
+    const pats = [[0, 2], [0, 1.5, 2.5], [0, 1, 2.5], [0, 2, 3], [0, 0.75, 2], [0, 1, 2, 3], [0]];
+    const onsets = pick(pats);
+    onsets.forEach((b) => {
+      if (chance(0.18) && b !== 0) return;
+      const n = nextMelody(theme);
+      piano(n, t + b * beat + rand(-0.025, 0.03), rand(0.26, 0.40), rand(3.8, 5.8));
+    });
+  } else if (texture === 'block') {
+    [0, 2].forEach((b, j) => {
+      if (j === 1 && chance(0.35)) return;
+      const cluster = upper.slice(0, 2 + (chance(0.4) ? 1 : 0));
+      cluster.forEach((n, i) => {
+        piano(n, t + b * beat + i * 0.018 + rand(-0.01, 0.015), rand(0.18, 0.28), rand(3.4, 5.0));
+      });
+    });
+  } else if (texture === 'shimmer') {
+    const n1 = pick(upper) + 12;
+    piano(n1, t + rand(-0.02, 0.02), 0.20, 4.6);
+    if (chance(0.6)) piano(pick(upper) + 12, t + beat * 2 + rand(-0.03, 0.03), 0.16, 4.2);
+  } else { // sparse
+    piano(pick(upper) + 12, t + rand(0, 0.02), rand(0.16, 0.24), 4.4);
+    if (chance(0.5)) piano(pick(upper), t + beat * 2.5 + rand(-0.03, 0.03), 0.20, 4.8);
+  }
+}
+
+function bellRegister(theme, voicing) {
+  const chordPcs = voicing.map((n) => ((n % 12) + 12) % 12);
+  const pool = theme.scale.filter((m) => m >= 81 && m <= 96);
+  if (chance(0.62)) {
+    const tones = pool.filter((m) => chordPcs.indexOf(((m % 12) + 12) % 12) >= 0);
+    if (tones.length) return pick(tones);
+  }
+  return pick(pool);
+}
+
+function bellPhrase(theme, voicing, t, beat) {
+  const n = chance(0.45) ? 1 : chance(0.7) ? 2 : 3;
+  const beats = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5];
+  const chosen = [];
+  for (let i = 0; i < n; i++) chosen.push(pick(beats));
+  chosen.sort((a, b) => a - b);
+  chosen.forEach((b, i) => {
+    bell(bellRegister(theme, voicing), t + b * beat + rand(-0.03, 0.03), rand(0.10, 0.20));
+  });
+}
+
+/* ═══════════════════════════ scheduler ═══════════════════════════ */
+function themeAudioTime() {
+  return S.ctx ? S.ctx.currentTime : 0;
+}
+
+function addTimeline(t, themeIdx, chordIdx, label) {
+  S.timeline.push({ t: t, theme: themeIdx, chord: chordIdx, label: label });
+  if (S.timeline.length > 240) S.timeline.splice(0, S.timeline.length - 240);
+}
+
+function switchTheme(idx) {
+  S.themeIdx = idx;
+  S.barInTheme = 0;
+  S.chordIdx = 0;
+  S.voicing = null;
+  S.themesBars = irand(17, 30);
+  S.bpm = THEMES[idx].bpm;
+  S.melodyIdx = irand(8, 14);
+  S.themeChangedAt = S.ctx ? S.ctx.currentTime : 0;
+}
+
+function nextThemeIndex() {
+  return (S.themeIdx + 1 + irand(0, THEMES.length - 2)) % THEMES.length;
+}
+
+function scheduleBar(t) {
+  const ctx = S.ctx;
+
+  if (S.pendingTheme !== null) { switchTheme(S.pendingTheme); S.pendingTheme = null; }
+  else if (S.barInTheme >= S.themesBars) { switchTheme(nextThemeIndex()); }
+
+  const theme = THEMES[S.themeIdx];
+  const beat = 60 / theme.bpm;
+  const barDur = beat * 4;
+
+  // chord change every 2 bars (≈7s), theme changes every 1–2 min
+  if (S.barInTheme % 2 === 0 || !S.voicing) {
+    S.chordIdx = Math.floor(S.barInTheme / 2) % theme.chords.length;
+    const chord = theme.chords[S.chordIdx];
+    S.voicing = voiceChord(chord);
+    S.chordLabel = chord.label;
+    S.chordStart = t;
+    S.texture = chooseTexture();
+    padChord(S.voicing, t, barDur * 2 + 0.2);
+    addTimeline(t, S.themeIdx, S.chordIdx, chord.label);
+    if (S.barInTheme === 0) {
+      // soft arrival on a new mood: a little rising bell figure
+      const base = bellRegister(theme, S.voicing);
+      [0, 1, 2, 3].forEach((i) => bell(base + i * (chance(0.5) ? 2 : 3), t + i * beat * 0.5 + 0.05, 0.09 - i * 0.012));
+    }
+  }
+
+  leftHand(S.voicing, t, beat);
+  rightHand(theme, S.voicing, t, beat, S.texture);
+  if (chance(0.58)) bellPhrase(theme, S.voicing, t, beat);
+
+  // occasional soft pad swell / distant chime for depth
+  if (chance(0.12) && E.layerOn.bell) {
+    bell(bellRegister(theme, S.voicing) + 12, t + rand(0, barDur), 0.06);
+  }
+
+  return barDur;
+}
+
+function schedulerTick() {
+  if (!S.playing || S.ended || !S.ctx) return;
+  const ctx = S.ctx;
+  if (ctx.state !== 'running') return;
+  const now = ctx.currentTime;
+  if (S.nextBarTime < now - 0.25) S.nextBarTime = now + 0.05;
+
+  let guard = 0;
+  while (S.nextBarTime < now + 2.8 && guard++ < 12) {
+    const barDur = scheduleBar(S.nextBarTime);
+    S.nextBarTime += barDur;
+    S.barNo++;
+    S.barInTheme++;
+  }
+
+  // fireplace crackles
+  if (E.layerOn.fire) {
+    while (S.crackleNext < now + 2.2) {
+      const strong = chance(0.18);
+      crackle(S.crackleNext, strong ? rand(0.045, 0.075) : rand(0.012, 0.032));
+      S.crackleNext += strong ? rand(0.06, 0.18) : rand(0.18, 0.85);
+      if (S.crackleNext < now) S.crackleNext = now + 0.1;
+    }
+  } else {
+    S.crackleNext = now + 0.3;
+  }
+}
+
+/* ═══════════════════════════ playback ═══════════════════════════ */
+function elapsedSec() {
+  if (!S.ctx) return 0;
+  return S.elapsedBase + (S.playing ? S.ctx.currentTime - S.ctxBase : 0);
+}
+
+function unlockIOS() {
+  try {
+    const b = S.ctx.createBuffer(1, 1, 22050);
+    const src = S.ctx.createBufferSource();
+    src.buffer = b; src.connect(S.ctx.destination); src.start(0);
+  } catch (e) { /* ignore */ }
+}
+
+function applyMasterFadeIn() {
+  const ctx = S.ctx;
+  const now = ctx.currentTime;
+  E.master.gain.cancelScheduledValues(now);
+  E.master.gain.setValueAtTime(0.0001, now);
+  E.master.gain.exponentialRampToValueAtTime(1.0, now + 1.8);
+}
+
+function play() {
+  if (!S.built) buildGraph();
+  const ctx = S.ctx;
+  unlockIOS();
+  if (ctx.state !== 'running') { try { ctx.resume(); } catch (e) {} }
+
+  if (S.ended) {
+    S.ended = false;
+    S.elapsedBase = 0;
+    S.barNo = 0;
+    S.barInTheme = 0;
+    S.voicing = null;
+    S.timeline = [];
+    S.fadeArmed = false;
+    E.fade.gain.cancelScheduledValues(ctx.currentTime);
+    E.fade.gain.setValueAtTime(1, ctx.currentTime);
+    E.master.gain.cancelScheduledValues(ctx.currentTime);
+    E.master.gain.setValueAtTime(0.0001, ctx.currentTime);
+  }
+  if (!S.playing) {
+    S.playing = true;
+    S.ctxBase = ctx.currentTime;
+    if (S.nextBarTime < ctx.currentTime + 0.1) S.nextBarTime = ctx.currentTime + 0.15;
+    applyMasterFadeIn();
+  }
+  S.crackleNext = Math.max(S.crackleNext, ctx.currentTime + 0.2);
+  syncTransportUI();
+  updateMediaSession();
+  try {
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+  } catch (e) {}
+}
+
+function pause() {
+  if (!S.playing) return;
+  S.elapsedBase += S.ctx.currentTime - S.ctxBase;
+  S.playing = false;
+  try { S.ctx.suspend(); } catch (e) {}
+  syncTransportUI();
+  try {
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+  } catch (e) {}
+}
+
+function toggle() { if (S.playing) pause(); else play(); }
+
+function finishPlayback() {
+  S.ended = true;
+  S.playing = false;
+  S.elapsedBase = S.limitSec;
+  try { S.ctx.suspend(); } catch (e) {}
+  E.master.gain.cancelScheduledValues(S.ctx.currentTime);
+  E.master.gain.setValueAtTime(0.0001, S.ctx.currentTime);
+  syncTransportUI();
+  toast('재생이 끝났어요 · 다시 재생할 수 있습니다');
+}
+
+function holdGain(g, now) {
+  const v = Math.max(g.value, 0.0001);
+  try {
+    if (typeof g.cancelAndHoldAtTime === 'function') g.cancelAndHoldAtTime(now);
+    else g.cancelScheduledValues(now);
+  } catch (e) { g.cancelScheduledValues(now); }
+  g.setValueAtTime(v, now);
+  return v;
+}
+
+function armFade(remain) {
+  if (S.fadeArmed) return;
+  S.fadeArmed = true;
+  const ctx = S.ctx;
+  const now = ctx.currentTime;
+  const g = E.fade.gain;
+  try {
+    g.cancelScheduledValues(now);
+    g.setValueAtTime(1, now);
+    g.linearRampToValueAtTime(0.0001, now + Math.max(remain, 1.2));
+  } catch (e) {}
+}
+
+function setLimit(sec) {
+  S.limitSec = sec;
+  S.fadeArmed = false;
+  const ctx = S.ctx;
+  if (ctx) {
+    const g = E.master.gain;
+    E.fade.gain.cancelScheduledValues(ctx.currentTime);
+    E.fade.gain.setValueAtTime(1, ctx.currentTime);
+    if (S.playing) {
+      holdGain(g, ctx.currentTime);
+      g.linearRampToValueAtTime(1.0, ctx.currentTime + 0.35);
+    } else {
+      g.cancelScheduledValues(ctx.currentTime);
+      g.setValueAtTime(0.0001, ctx.currentTime);
+    }
+  }
+  if (S.ended && elapsedSec() < sec) S.ended = false;
+  Array.prototype.forEach.call($('#limits').children, (b) => {
+    b.classList.toggle('on', Number(b.dataset.sec) === sec);
+  });
+  syncTransportUI();
+}
+
+function requestNextTheme() {
+  S.pendingTheme = nextThemeIndex();
+  $('#nowPanel').classList.add('switching');
+  toast('곧 다음 분위기로 전환됩니다');
+  setTimeout(() => $('#nowPanel').classList.remove('switching'), 5200);
+}
+
+function selectTheme(i) {
+  if (i === S.themeIdx && S.pendingTheme === null) return;
+  S.pendingTheme = i;
+  $('#nowPanel').classList.add('switching');
+  toast(THEMES[i].name + ' 테마로 전환');
+  setTimeout(() => $('#nowPanel').classList.remove('switching'), 5200);
+}
+
+/* ═══════════════════════════ layer mixers ═══════════════════════════ */
+function layerGain(key) {
+  const v = E.vols[key];
+  return Math.pow(v, 1.7) * MAXVOL[key];
+}
+
+function setLayerVolume(key, pct) {
+  E.vols[key] = pct / 100;
+  if (!S.built) return;
+  const g = E[key + 'Out'];
+  const target = E.layerOn[key] ? layerGain(key) : 0.0001;
+  g.gain.setTargetAtTime(target, S.ctx.currentTime, 0.05);
+  if (key === 'fire') {
+    E.windOut.gain.setTargetAtTime(
+      E.layerOn.fire && E.windOn ? layerGain('fire') * 0.55 : 0.0001,
+      S.ctx.currentTime, 0.08);
+  }
+}
+
+function setLayerOn(key, on) {
+  E.layerOn[key] = on;
+  if (!S.built) return;
+  const g = E[key + 'Out'];
+  g.gain.setTargetAtTime(on ? layerGain(key) : 0.0001, S.ctx.currentTime, 0.08);
+  if (key === 'fire') {
+    E.windOut.gain.setTargetAtTime(
+      on && E.windOn ? layerGain('fire') * 0.55 : 0.0001, S.ctx.currentTime, 0.1);
+  }
+}
+
+/* ═══════════════════════════ UI ═══════════════════════════ */
+const CIRC = 2 * Math.PI * 56;
+let shownTheme = -1;
+let shownChord = -1;
+
+function fmt(sec) {
+  sec = Math.max(0, Math.floor(sec || 0));
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  const p = (n) => String(n).padStart(2, '0');
+  return p(h) + ':' + p(m) + ':' + p(s);
+}
+
+function syncTransportUI() {
+  const el = elapsedSec();
+  $('#tElapsed').textContent = fmt(el);
+  if (S.limitSec) {
+    $('#tRemain').textContent = fmt(Math.max(0, S.limitSec - el));
+  } else {
+    $('#tRemain').textContent = '∞';
+  }
+  const p = S.limitSec ? clamp(el / S.limitSec, 0, 1) : 0;
+  const arc = $('#arcProg');
+  arc.style.strokeDashoffset = String(CIRC * (1 - p));
+  document.body.classList.toggle('playing', S.playing);
+  $('#playBtn').setAttribute('aria-label', S.playing ? '일시정지' : '재생');
+}
+
+function renderChords(themeIdx, chordIdx) {
+  const theme = THEMES[themeIdx];
+  const row = $('#chords');
+  row.innerHTML = '';
+  theme.chords.forEach((c, i) => {
+    const s = document.createElement('span');
+    s.className = 'chord' + (i === chordIdx ? ' on' : '');
+    s.textContent = c.label;
+    row.appendChild(s);
+  });
+  $('#themeName').textContent = theme.name;
+  $('#themeNo').textContent = String(themeIdx + 1).padStart(2, '0') + ' / 0' + THEMES.length;
+  const dots = $('#dots').children;
+  for (let i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i === themeIdx);
+}
+
+function currentTimelineEntry() {
+  if (!S.ctx) return null;
+  const now = S.ctx.currentTime;
+  let cur = null;
+  for (let i = S.timeline.length - 1; i >= 0; i--) {
+    if (S.timeline[i].t <= now) { cur = S.timeline[i]; break; }
+  }
+  return cur;
+}
+
+function updateNowPlaying() {
+  const cur = currentTimelineEntry();
+  if (cur) {
+    if (cur.theme !== shownTheme || cur.chord !== shownChord) {
+      shownTheme = cur.theme;
+      shownChord = cur.chord;
+      renderChords(cur.theme, cur.chord);
+    }
+    const theme = THEMES[cur.theme];
+    const chordDur = (60 / theme.bpm) * 8;
+    const pr = clamp((S.ctx.currentTime - cur.t) / chordDur, 0, 1);
+    $('#barFill').style.width = (pr * 100).toFixed(1) + '%';
+  }
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function updateMediaSession() {
+  if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: '잔잔한 크리스마스 · 10시간',
+      artist: '실시간 생성음 · 심예서',
+      album: 'Christmas Ambient',
+      artwork: [{ src: artworkURL(), sizes: '512x512', type: 'image/png' }]
+    });
+    navigator.mediaSession.setActionHandler('play', () => { play(); });
+    navigator.mediaSession.setActionHandler('pause', () => { pause(); });
+    navigator.mediaSession.setActionHandler('stop', () => { pause(); });
+  } catch (e) { /* not supported */ }
+}
+
+let artCache = null;
+function artworkURL() {
+  if (artCache) return artCache;
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = 512;
+  const g = cv.getContext('2d');
+  const bg = g.createLinearGradient(0, 0, 0, 512);
+  bg.addColorStop(0, '#0b1a2e'); bg.addColorStop(0.6, '#08131f'); bg.addColorStop(1, '#050c14');
+  g.fillStyle = bg; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = 'rgba(240,232,205,.92)';
+  g.beginPath(); g.arc(372, 138, 42, 0, Math.PI * 2); g.fill();
+  g.fillStyle = 'rgba(233,203,150,.10)';
+  g.beginPath(); g.arc(372, 138, 78, 0, Math.PI * 2); g.fill();
+  for (let i = 0; i < 70; i++) {
+    const x = Math.random() * 512, y = Math.random() * 380;
+    g.fillStyle = 'rgba(255,255,255,' + (0.15 + Math.random() * 0.55).toFixed(2) + ')';
+    g.beginPath(); g.arc(x, y, Math.random() * 1.6 + 0.3, 0, Math.PI * 2); g.fill();
+  }
+  // tree
+  g.fillStyle = '#123a2a';
+  const tri = (cx, top, h, w) => {
+    g.beginPath(); g.moveTo(cx, top); g.lineTo(cx + w / 2, top + h); g.lineTo(cx - w / 2, top + h); g.closePath(); g.fill();
+  };
+  tri(256, 232, 120, 170);
+  tri(256, 300, 110, 210);
+  tri(256, 366, 100, 250);
+  g.fillStyle = '#2a1a10'; g.fillRect(240, 452, 32, 34);
+  const lights = ['#ffd9a0', '#ff9f9f', '#9ff0c8', '#a8c8ff'];
+  for (let i = 0; i < 26; i++) {
+    g.fillStyle = lights[i % lights.length];
+    g.globalAlpha = 0.55 + Math.random() * 0.45;
+    g.beginPath();
+    g.arc(256 + (Math.random() - 0.5) * 210, 250 + Math.random() * 210, 3, 0, Math.PI * 2);
+    g.fill();
+  }
+  g.globalAlpha = 1;
+  g.fillStyle = 'rgba(255,255,255,.5)';
+  g.font = '500 22px -apple-system, sans-serif';
+  g.textAlign = 'center';
+  g.fillText('@예서', 256, 496);
+  artCache = cv.toDataURL('image/png');
+  return artCache;
+}
+
+/* ═══════════════════════════ snow / bokeh canvas ═══════════════════════════ */
+const cv = $('#fx');
+const c2d = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+let snow = [], bokeh = [], snowSprite = null, bokehSprites = [];
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function makeSprite(size, stops) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d');
+  const rg = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  stops.forEach((s) => rg.addColorStop(s[0], s[1]));
+  g.fillStyle = rg;
+  g.fillRect(0, 0, size, size);
+  return c;
+}
+
+function initParticles() {
+  const area = W * H;
+  const n = clamp(Math.round(area / 12000), 40, 130) * (reduceMotion ? 0.5 : 1);
+  snow = [];
+  for (let i = 0; i < n; i++) {
+    snow.push({
+      x: Math.random() * W, y: Math.random() * H,
+      r: rand(0.7, 2.4), vy: rand(6, 22), vx: rand(-6, 6),
+      ph: rand(0, Math.PI * 2), a: rand(0.18, 0.7), spin: rand(0.2, 0.8)
+    });
+  }
+  bokeh = [];
+  const bn = clamp(Math.round(W / 90), 6, 14);
+  for (let i = 0; i < bn; i++) {
+    bokeh.push({
+      x: Math.random() * W, y: Math.random() * H * 0.85,
+      r: rand(24, 90), vy: rand(-3, 3), vx: rand(-4, 4),
+      ph: rand(0, Math.PI * 2), sp: rand(0.12, 0.4),
+      spr: irand(0, bokehSprites.length - 1), a: rand(0.06, 0.16)
+    });
+  }
+}
+
+function resize() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = Math.floor(W * DPR); cv.height = Math.floor(H * DPR);
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  c2d.setTransform(DPR, 0, 0, DPR, 0, 0);
+  initParticles();
+}
+
+let lastT = 0;
+function drawFX(ts) {
+  requestAnimationFrame(drawFX);
+  if (document.hidden) return;
+  const dt = clamp((ts - lastT) / 1000 || 0.016, 0, 0.05);
+  lastT = ts;
+  c2d.clearRect(0, 0, W, H);
+  c2d.globalCompositeOperation = 'lighter';
+
+  for (let i = 0; i < bokeh.length; i++) {
+    const b = bokeh[i];
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    if (b.x < -b.r) b.x = W + b.r; if (b.x > W + b.r) b.x = -b.r;
+    if (b.y < -b.r) b.y = H + b.r; if (b.y > H + b.r) b.y = -b.r;
+    const pulse = 0.72 + 0.28 * Math.sin(ts * 0.0006 * b.sp * 6 + b.ph);
+    c2d.globalAlpha = b.a * pulse;
+    const spr = bokehSprites[b.spr];
+    if (spr) c2d.drawImage(spr, b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
+  }
+
+  c2d.globalCompositeOperation = 'source-over';
+  for (let i = 0; i < snow.length; i++) {
+    const s = snow[i];
+    s.y += s.vy * dt;
+    s.x += (s.vx + Math.sin(ts * 0.0007 + s.ph) * 7) * dt;
+    if (s.y > H + 4) { s.y = -6; s.x = Math.random() * W; }
+    if (s.x < -6) s.x = W + 6; if (s.x > W + 6) s.x = -6;
+    c2d.globalAlpha = s.a * (0.75 + 0.25 * Math.sin(ts * 0.001 * s.spin + s.ph));
+    const r = s.r;
+    c2d.drawImage(snowSprite, s.x - r, s.y - r, r * 2, r * 2);
+  }
+  c2d.globalAlpha = 1;
+}
+
+/* ═══════════════════════════ wiring ═══════════════════════════ */
+function buildThemeDots() {
+  const wrap = $('#dots');
+  THEMES.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = String(i + 1);
+    b.title = t.name;
+    b.setAttribute('aria-label', t.name + ' 테마');
+    b.addEventListener('click', () => selectTheme(i));
+    wrap.appendChild(b);
+  });
+}
+
+function wireMixers() {
+  Array.prototype.forEach.call(document.querySelectorAll('.layer'), (row) => {
+    const key = row.dataset.k;
+    const tog = row.querySelector('.tog');
+    const range = row.querySelector('input[type=range]');
+    const pct = row.querySelector('[data-pct]');
+
+    const paint = () => {
+      range.style.setProperty('--p', range.value + '%');
+      pct.textContent = E.layerOn[key] ? range.value : 'OFF';
+      row.classList.toggle('off', !E.layerOn[key]);
+    };
+
+    range.addEventListener('input', () => {
+      setLayerVolume(key, Number(range.value));
+      paint();
+    });
+
+    tog.addEventListener('click', () => {
+      const on = tog.getAttribute('aria-pressed') !== 'true';
+      tog.setAttribute('aria-pressed', on ? 'true' : 'false');
+      setLayerOn(key, on);
+      if (on && Number(range.value) === 0) { range.value = '50'; setLayerVolume(key, 50); }
+      paint();
+    });
+
+    paint();
+  });
+
+  $('#windSw').addEventListener('click', (ev) => {
+    const btn = ev.currentTarget;
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    E.windOn = on;
+    if (S.built) {
+      E.windOut.gain.setTargetAtTime(
+        on && E.layerOn.fire ? layerGain('fire') * 0.55 : 0.0001,
+        S.ctx.currentTime, 0.12);
+    }
+    toast(on ? '겨울 바람을 켰습니다' : '겨울 바람을 껐습니다');
+  });
+}
+
+function init() {
+  buildThemeDots();
+  renderChords(0, 0);
+  wireMixers();
+
+  snowSprite = makeSprite(64, [[0, 'rgba(255,255,255,1)'], [0.35, 'rgba(226,240,255,0.55)'], [1, 'rgba(255,255,255,0)']]);
+  bokehSprites = [
+    makeSprite(128, [[0, 'rgba(255,214,160,0.95)'], [0.3, 'rgba(255,186,120,0.32)'], [1, 'rgba(255,160,90,0)']]),
+    makeSprite(128, [[0, 'rgba(255,170,170,0.9)'], [0.3, 'rgba(255,120,120,0.28)'], [1, 'rgba(255,90,90,0)']]),
+    makeSprite(128, [[0, 'rgba(175,255,215,0.9)'], [0.3, 'rgba(120,235,185,0.26)'], [1, 'rgba(90,220,170,0)']]),
+    makeSprite(128, [[0, 'rgba(180,210,255,0.9)'], [0.3, 'rgba(140,180,255,0.26)'], [1, 'rgba(110,150,255,0)']])
+  ];
+  resize();
+  requestAnimationFrame(drawFX);
+
+  $('#playBtn').addEventListener('click', toggle);
+  $('#nextBtn').addEventListener('click', requestNextTheme);
+  $('#limits').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    setLimit(Number(b.dataset.sec));
+  });
+
+  document.addEventListener('keydown', (ev) => {
+    if (ev.code === 'Space' && !/INPUT|BUTTON/.test(document.activeElement.tagName)) {
+      ev.preventDefault();
+      toggle();
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && S.playing && S.ctx && S.ctx.state !== 'running') {
+      try { S.ctx.resume(); } catch (e) {}
+    }
+  });
+
+  let rzTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(rzTimer);
+    rzTimer = setTimeout(resize, 180);
+  });
+  window.addEventListener('orientationchange', () => setTimeout(resize, 320));
+
+  setInterval(schedulerTick, 90);
+  setInterval(() => {
+    if (!S.playing) return;
+    const el = elapsedSec();
+    if (S.limitSec && el >= S.limitSec - 60) {
+      if (el >= S.limitSec) { finishPlayback(); return; }
+      armFade(S.limitSec - el);
+      $('#tRemain').textContent = '페이드아웃';
+    }
+  }, 1000);
+
+  (function uiLoop() {
+    requestAnimationFrame(uiLoop);
+    if (S.ctx) {
+      syncTransportUI();
+      updateNowPlaying();
+    }
+  })();
+
+  window.__bgm = {
+    get ready() { return S.built; },
+    get state() { return S.ctx ? S.ctx.state : 'none'; },
+    get playing() { return S.playing; },
+    get elapsed() { return elapsedSec(); },
+    get theme() { return THEMES[S.themeIdx].name; },
+    get themeIndex() { return S.themeIdx; },
+    get chord() { return S.chordLabel; },
+    get barNo() { return S.barNo; },
+    get timeline() { return S.timeline.slice(-12); },
+    get rms() {
+      if (!E.analyser) return { rms: 0, peak: 0 };
+      const a = new Float32Array(E.analyser.fftSize);
+      E.analyser.getFloatTimeDomainData(a);
+      let s = 0, pk = 0;
+      for (let i = 0; i < a.length; i++) { s += a[i] * a[i]; pk = Math.max(pk, Math.abs(a[i])); }
+      return { rms: Math.sqrt(s / a.length), peak: pk };
+    },
+    get spectrum() {
+      if (!E.analyser) return null;
+      const n = E.analyser.frequencyBinCount;
+      const d = new Float32Array(n);
+      E.analyser.getFloatFrequencyData(d);
+      const rate = S.ctx.sampleRate, hz = rate / 2 / n;
+      const edges = [0, 150, 400, 1000, 2500, 5000, 10000, 20000];
+      return edges.slice(0, -1).map((lo, i) => {
+        const a = Math.floor(lo / hz), b2 = Math.min(n - 1, Math.floor(edges[i + 1] / hz));
+        let sum = 0, cnt = 0;
+        for (let k = a; k <= b2; k++) { sum += Math.pow(10, d[k] / 10); cnt++; }
+        return cnt ? 10 * Math.log10(sum / cnt) : -140;
+      });
+    },
+    play: play, pause: pause, next: requestNextTheme, selectTheme: selectTheme,
+    setLimit: setLimit, layers: E.layerOn, vols: E.vols, themes: THEMES.map((t) => t.name)
+  };
+}
+
+init();
+})();
+</script>
+</body>
+</html>
