@@ -30,7 +30,7 @@ body{
   background:#050912;color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Segoe UI",Roboto,sans-serif;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  overflow-x:hidden;
+  overflow-x:hidden;touch-action:manipulation;
 }
 button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 #sky{position:fixed;inset:0;z-index:0;
@@ -44,7 +44,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;padding:0;curs
 .grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.035;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.7'/></svg>");
 }
-.wrap{position:relative;z-index:3;min-height:100dvh;display:flex;justify-content:center}
+.wrap{position:relative;z-index:3;min-height:100vh;min-height:100dvh;display:flex;justify-content:center}
 .card{
   position:relative;width:min(560px,100%);
   padding:calc(14px + env(safe-area-inset-top)) 18px calc(12px + env(safe-area-inset-bottom));
