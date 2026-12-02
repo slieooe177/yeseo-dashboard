@@ -417,9 +417,9 @@
     </section>
   </div>
 
-  <section class="events" id="events" aria-label="다가오는 행사·공휴일 D-day">
+  <section class="events" id="events" aria-label="다가오는 행사·주요 일정 D-day">
     <div class="events-head">
-      <span class="events-badge">🎉 다가오는 행사 · 공휴일</span>
+      <span class="events-badge">🎉 다가오는 행사 · 주요 일정</span>
       <span class="events-note" id="eventsNote">가까운 4개</span>
       <button type="button" class="events-more" id="eventsMore" aria-expanded="false" aria-controls="evList">전체 보기 ▾</button>
     </div>
@@ -1965,10 +1965,16 @@
       { em: "🌸", name: "어린이날", md: [5, 5] },
       { em: "🏮", name: "부처님오신날", table: { 2026: [5, 24], 2027: [5, 13], 2028: [5, 2] } },
       { em: "🌕", name: "추석", table: { 2026: [9, 25], 2027: [9, 15], 2028: [10, 3] } },
-      { em: "🎂", name: "내 생일", md: [11, 9] }
+      { em: "🎂", name: "내 생일", md: [11, 9] },
+      /* 근무 일정 — 12/20(일)이 평일 근무 마지막 날, 그 뒤로는 주말만 출근. 지난 뒤에는 목록에서 빠져요. */
+      { em: "🏁", name: "평일출근 끝", date: [2026, 12, 20], sub: "이후 주말만 출근" }
     ];
 
     function nextDate(ev, today) {
+      if (ev.date) {                     /* 한 번뿐인 날짜 — 지나면 null */
+        var once = new Date(ev.date[0], ev.date[1] - 1, ev.date[2]);
+        return once.getTime() >= today.getTime() ? once : null;
+      }
       if (ev.md) {
         var d = new Date(today.getFullYear(), ev.md[0] - 1, ev.md[1]);
         if (d.getTime() < today.getTime()) d = new Date(today.getFullYear() + 1, ev.md[0] - 1, ev.md[1]);
@@ -2011,7 +2017,7 @@
         return '<div class="' + cls + '">' +
           '<span class="ev-em" aria-hidden="true">' + r.ev.em + '</span>' +
           '<span class="ev-txt"><span class="ev-name">' + r.ev.name + '</span>' +
-            '<span class="ev-date">' + (r.date.getMonth() + 1) + "/" + r.date.getDate() + "(" + DOW[r.date.getDay()] + ")</span></span>" +
+            '<span class="ev-date">' + (r.date.getMonth() + 1) + "/" + r.date.getDate() + "(" + DOW[r.date.getDay()] + ")" + (r.ev.sub ? " · " + r.ev.sub : "") + "</span></span>" +
           '<span class="ev-dday">' + label + "</span>" +
         "</div>";
       }).join("");
