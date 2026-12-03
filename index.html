@@ -291,6 +291,7 @@
   .acc .nm{ font-size:.86rem; font-weight:800; letter-spacing:-.01em; }
   .acc .dot{ width:6px; height:6px; border-radius:50%; background:var(--green); flex:none; }
   .acc .dot.web{ background:var(--blue); }
+  .acc .dot.off{ background:var(--muted); opacity:.55; }
   .acc .hd{ font-size:.765rem; color:var(--accent); font-weight:700; margin-top:4px; word-break:break-all; }
   .acc .ds{ font-size:.735rem; color:var(--muted); margin-top:4px; line-height:1.45; word-break:keep-all; }
   .acc .tp{ font-size:.66rem; font-weight:700; color:var(--muted); background:var(--chip); border-radius:6px; padding:1px 6px; margin-left:auto; white-space:nowrap; }
@@ -464,7 +465,7 @@
   </section>
 
   <footer class="foot">
-    <div>상태·일정은 <b>2026년 12월 3일(목) 아침 08:15</b>에 확인된 내용만 담았어요. 매일 아침 브리핑과 매시간 항공권 확인 때 자동으로 최신화돼요.</div>
+    <div>상태·일정은 <b>2026년 12월 4일(금) 아침 08:11</b>에 확인된 내용만 담았어요. 매일 아침 브리핑과 매시간 항공권 확인 때 자동으로 최신화돼요.</div>
     <div>월급날·행사 D-day는 기기 시각으로 실시간 계산하고, 공휴일은 2026~2028년 법정·대체공휴일을 반영했어요.</div>
     <div>메모·추가한 할 일·응모 결과는 이 브라우저(localStorage)에만 저장되고 밖으로 나가지 않아요.</div>
     <div class="sig">🐾 몽이가 예서 님을 위해 정리했어요</div>
@@ -497,9 +498,9 @@
       status: "doing",
       badge: "자동 운영 중",
       summary: "매일 아침 8:08 브리핑이 돌 때마다 이 대시보드를 최신 상태로 다시 만들고 GitHub에 자동으로 올려요.",
-      meta: ["매일 08:08", "자동 푸시 → main", "오늘 08:15 최신화"],
+      meta: ["매일 08:08", "자동 푸시 → main", "오늘 08:11 최신화"],
       details: [
-        "오늘 아침: <b>2026-12-03 08:15</b> 최신화 완료 — 밤사이 온 메일에서 교토 분실 아이폰 회신(JLE 08:00)과 트립닷컴 209,100원 환불 완료 안내를 확인해 반영했어요.",
+        "오늘 아침: <b>2026-12-04 08:11</b> 최신화 완료 — 히가시야마 경찰서의 아이폰 보관 확인(관리번호 2971)과 JLE 위임장 도착, 네코온나 견적 문의 발송(05:04)을 반영했어요.",
         "흐름: 아침 브리핑 실행 → 오늘 날짜·디데이·항공권 추적 상태·연결 계정·새 소식 반영 → 저장소 <code>main</code> 브랜치로 자동 푸시 → Pages 빌드",
         "저장소: <code>slieooe177/yeseo-dashboard</code> (Public) · 첫 업로드 2026-12-01 23:40",
         "GitHub Pages는 이미 켜져 있어요 (Source: <b>main · / (root)</b>, 마지막 빌드 <b>built</b> 완료). 푸시하면 몇 분 안에 자동으로 다시 올라가요.",
@@ -667,22 +668,25 @@
       emoji: "📱",
       title: "교토 분실 아이폰 13 회수 · 보관기한 12/22",
       status: "todo",
-      badge: "진행 승인 대기",
+      badge: "진행 방식 결정 대기",
       deadline: "2026-12-22T23:59:00+09:00",
       urgentPin: true,
       urgentIcon: "📱",
-      urgentLabel: "교토 분실 아이폰 진행 승인",
-      urgentWhen: "보관기한 12/22 (D-19)",
-      urgentNote: "JLE가 오늘 나카교 경찰서 보관 확인이 가능하다고 회신했어요. 진행할지만 정해 주세요 — 약 ¥9,591(관부가세 별도).",
-      summary: "JLE(Japan Luggage Express)가 오늘 08:00에 회신했어요. 오늘 나카교 경찰서(접수번호 6208)에 보관돼 있는지 확인할 수 있고, 찾으면 EMS로 받을 수 있어요. 진행 여부만 정해 주시면 됩니다.",
-      meta: ["JLE 회신 12/3 08:00", "EMS 약 ¥9,591", "보관기한 12/22"],
+      urgentLabel: "교토 분실 아이폰 진행 방식",
+      urgentWhen: "보관기한 12/22 (D-18)",
+      urgentNote: "히가시야마 경찰서가 보관 중인 걸 확인했어요(관리번호 2971). 잠금해제 비밀번호를 누구에게 전할지와 위임장 서명만 정해 주세요.",
+      summary: "교토 히가시야마 경찰서가 아이폰 13을 보관 중인 걸 확인했어요(관리번호 2971 · 기한 12/22). JLE는 위임장과 잠금해제 비밀번호 확인을 요청했고, 네코온나 견적 문의(12/4 05:04)는 회신을 기다리는 중이에요.",
+      meta: ["경찰서 보관 확인 12/3", "JLE 약 ¥9,591", "보관기한 12/22"],
       details: [
-        "① JLE(Japan Luggage Express) — 2026-12-03 08:00 회신: 오늘 나카교 경찰서(접수번호 <b>6208</b>)에 보관 확인이 가능해요. <b>미발견이면 무료</b>이고, 회수는 <b>위임장 스캔 + 여권 사본</b>으로 대신 받을 수 있어요.",
-        "① 회수 비용: EMS + 취급 수수료 + PayPal 송금 수수료 합계 <b>약 ¥9,591</b>(관부가세 별도). 비용은 예서 님이 승인하실 때만 진행해요.",
-        "② LOSCUE — 2026-12-03 07:33 공식 메일 발송 완료, 회신 대기 중이에요.",
-        "③ 오사카 총영사관 — 2026-12-02 10:35 메일 발송 완료, 회신 대기 중이에요.",
+        "① 히가시야마 경찰서(교토) — JLE가 직접 확인: 아이폰 13을 보관 중이에요. 관리번호(Property Reference) <b>2971</b> · 보관기한 <b>2026-12-22</b>이고 연장은 안 돼요. (분실신고 접수번호는 6208)",
+        "② JLE 회수 비용: 경찰서→JLE 착불 <b>¥2,800</b> + 한국행 EMS <b>¥6,300</b>, PayPal 수수료 5.4% 포함 <b>약 ¥9,591</b>(관부가세·보험 별도). <b>선결제 없음</b> — JLE 사무실 도착 후 PayPal로 결제해요.",
+        "③ 위임장 양식 도착: <code>LETTER OF AUTHORIZATION 東山警察署.docx</code>에 관리번호 2971이 인쇄돼 있어요. 날짜·주소·성명·전화·물품 설명·서명만 채우면 됩니다(스캔·사진 제출 가능).",
+        "④ 결정 필요: 경찰이 소유자 확인용으로 <b>잠금해제 비밀번호</b>를 요청했어요. JLE에 메일로 넘기는 대신 경찰서에 직접 알려 주거나 SIM 카드 번호로 대체하는 방법도 있어요.",
+        "⑤ LOSCUE — 2026-12-03 10:46 회신: 수색비 ¥4,000 선결제 + 국제배송비(무게 기준), 통관 전자자료 대행 포함·카드 결제. 다만 보관이 이미 확인돼서 수색비가 필요한지는 확인이 필요해요.",
+        "⑥ 네코온나(<code>asobiba_des@naver.com</code>) — 2026-12-04 05:04 견적·경찰서 서류 대행 문의 발송, 회신 대기. 리튬배터리 EMS/DHL 가능 여부가 핵심이에요.",
+        "⑦ 오사카 총영사관 — 2026-12-02 10:35 메일 발송, 아직 회신 없음(영업일 2일 경과).",
         "분실물: <b>핑크색 iPhone 13</b>(투명 케이스·뒷면 파손) · 2026-09-22 교토에서 유실 신고한 건이에요.",
-        "보관기한이 <b>2026-12-22</b>라 그 전에 절차를 정해야 해요. 진행을 알려 주시면 JLE 회수 요청과 서류 준비를 맡아서 진행할게요."
+        "보관기한까지 <b>18일</b> 남았어요. 12/3에는 배송을 일단 보류하겠다고 하셨는데, 진행 쪽으로 정해 주시면 위임장 작성·발송 요청까지 맡아서 진행할게요."
       ],
       links: []
     },
@@ -1072,10 +1076,10 @@
   ];
 
   var CUSTOM_ACCOUNTS = [
-    { name: "Gmail", handle: "slieooe177@gmail.com", type: "앱 연결", web: false, desc: "12/3 08:15 스캔 · JLE 회신·트립닷컴 환불 완료 확인" },
-    { name: "GitHub", handle: "@slieooe177", type: "앱 연결", web: false, desc: "토토 수업 저장소(class-duty-picker) 운영 중" },
-    { name: "기기 연락처", handle: "iPhone 연락처", type: "앱 연결", web: false, desc: "연락처 접근 권한이 연결돼 있어요" },
-    { name: "Apple 캘린더", handle: "iPhone 캘린더", type: "앱 연결", web: false, desc: "이번 달 일정 확인 · 크리스마스(12/25) 등록됨" },
+    { name: "Gmail", handle: "slieooe177@gmail.com", type: "앱 연결", web: false, desc: "12/4 08:11 스캔 · 경찰서 보관 확인·네코온나 회신 대기" },
+    { name: "GitHub", handle: "@slieooe177", type: "앱 연결", web: false, desc: "대시보드·토토 수업 저장소 운영 중 (최근 배포 정상)" },
+    { name: "기기 연락처", handle: "iPhone 연락처", type: "앱 연결", web: false, off: true, desc: "기기 연결이 끊긴 상태 — 다시 연결하면 연락처를 볼 수 있어요" },
+    { name: "Apple 캘린더", handle: "iPhone 캘린더", type: "앱 연결", web: false, off: true, desc: "기기 연결이 끊긴 상태 — 재연결 전까지 일정 자동 확인은 쉬어요" },
     { name: "네이버", handle: "yiuseeo", type: "브라우저 로그인", web: true, desc: "네이버 메일·쇼핑(마이쇼핑) 사용" },
     { name: "사람인", handle: "카카오 로그인 · 심예서 님", type: "브라우저 로그인", web: true, desc: "내 이력서 1건 · SNS 공고 5건 조회 완료(지원 보류)" },
     { name: "트립닷컴", handle: "SIM YESEO", type: "브라우저 로그인", web: true, desc: "항공권 최저가 조회에 사용" },
@@ -1385,7 +1389,7 @@
     if (!list.length) return "";
     var cards = list.map(function (a) {
       return '<div class="acc">' +
-        '<div class="top"><span class="dot' + (a.web ? " web" : "") + '"></span>' +
+        '<div class="top"><span class="dot' + (a.web ? " web" : "") + (a.off ? " off" : "") + '"></span>' +
           '<span class="nm">' + esc(a.name) + '</span><span class="tp">' + esc(a.type) + "</span></div>" +
         '<div class="hd">' + esc(a.handle) + "</div>" +
         '<div class="ds">' + esc(a.desc) + "</div>" +
@@ -1395,8 +1399,8 @@
       '<div class="group-head"><h2>🔗 연결된 계정 &amp; 서비스</h2>' +
         '<span class="count">' + list.length + "</span></div>" +
       '<div class="acc-grid">' + cards + "</div>" +
-      '<div class="tip-card">💡 지금 연결된 것: <b>Gmail 메일 · Apple 캘린더 · GitHub · 연락처</b>와 네이버·사람인·트립닷컴·쿠팡·Netlify·Uber 브라우저 로그인. ' +
-        "Gmail을 연결해 둬서 채용 서류·면접 일정과 택배·결제 알림을 자동으로 모을 수 있어요. 아직 연결 전인 것은 슬랙·노션입니다.</div>" +
+      '<div class="tip-card">💡 지금 연결된 것: <b>Gmail 메일 · GitHub</b>와 네이버·사람인·트립닷컴·쿠팡·Netlify·Uber 브라우저 로그인. ' +
+        "Gmail을 연결해 둬서 채용 서류·면접 일정과 택배·결제 알림을 자동으로 모을 수 있어요. Apple 캘린더·연락처는 기기 연결이 끊겨 있어 재연결이 필요하고, 아직 연결 전인 것은 슬랙·노션입니다.</div>" +
       "</section>";
   }
 
@@ -1972,7 +1976,8 @@
       { em: "🎂", name: "내 생일", md: [11, 9] },
       /* 근무 일정 — 12/20(일)이 평일 근무 마지막 날, 그 뒤로는 주말만 출근. 지난 뒤에는 목록에서 빠져요. */
       { em: "🏁", name: "평일출근 끝", date: [2026, 12, 20], sub: "이후 주말만 출근" },
-      { em: "📱", name: "아이폰 보관기한", date: [2026, 12, 22], sub: "나카교 경찰서" }
+      { em: "👕", name: "무신사 체험단 마감", date: [2026, 12, 7], sub: "니트·후드 2건 신청 결정" },
+      { em: "📱", name: "아이폰 보관기한", date: [2026, 12, 22], sub: "히가시야마 경찰서 · 2971" }
     ];
 
     function nextDate(ev, today) {
