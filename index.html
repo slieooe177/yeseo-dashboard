@@ -1259,7 +1259,8 @@
       .map(function (i) { return { item: i, days: daysUntil(i.deadline) }; })
       .filter(function (c) { return c.days !== null; })
       .sort(function (a, b) {
-        var pa = a.item.urgentPin ? 0 : 1, pb = b.item.urgentPin ? 0 : 1;
+        /* 고정 핀은 일주일 안으로 들어왔을 때만 앞세우고, 그 전엔 마감이 가까운 순서를 따른다. */
+        var pa = (a.item.urgentPin && a.days <= 7) ? 0 : 1, pb = (b.item.urgentPin && b.days <= 7) ? 0 : 1;
         return pa !== pb ? pa - pb : a.days - b.days;
       });
 
@@ -1278,7 +1279,7 @@
     var when = first.item.urgentWhen
       ? esc(first.item.urgentWhen)
       : esc(fd(first.item.deadline)) + " 마감 (" + esc(ddayText(first.item.deadline)) + ")";
-    var lead = first.item.urgentPin ? "오늘 먼저 챙길 건" : "지금 가장 급한 건";
+    var lead = (first.item.urgentPin && first.days <= 7) ? "오늘 먼저 챙길 건" : "지금 가장 급한 건";
     el.innerHTML = '<span class="fire">' + (first.item.urgentIcon || "🔥") + "</span><span>" + lead + " <b>" + esc(label) + "</b> — " +
       when + ". " + esc(extra) + "</span>";
   }
