@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>환율 계산기</title>
+
+<!-- 아이폰 홈 화면 웹앱(PWA) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="환율 계산기">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #000000;
+    --on-key: #FFFFFF;
+    --amber: #8F5B00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --amber: #F0BE4E;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Liberation Sans', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+  [hidden] { display: none !important; }
+
+  button {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    background: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+
+  .glyph { width: 20px; height: 20px; display: block; flex: none; }
+
+  .app {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: max(10px, env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  /* ── 상단 ── */
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 44px;
+    margin-bottom: 12px;
+  }
+  .top h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+    display: grid;
+    place-items: center;
+    flex: none;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .icon-btn:active { transform: scale(.97); }
+  .icon-btn:disabled { opacity: .55; cursor: default; }
+  .icon-btn:disabled:active { transform: none; }
+  .icon-btn.spinning .glyph { animation: spin 700ms linear infinite; }
+  @keyframes spin { to { transform: rotate(-360deg); } }
+
+  /* ── 독립 카드 3개 ── */
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 0 10px 12px 14px;
+    min-width: 0;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 44px;
+  }
+  .card-title {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .card-title h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    flex: none;
+  }
+  .rate {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--quiet);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .clear-btn {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    color: var(--quiet);
+    transition: transform 120ms ease-out, color 120ms ease-out;
+  }
+  .clear-btn .glyph { width: 16px; height: 16px; }
+  .clear-btn:active { transform: scale(.97); color: var(--text); }
+
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+    align-items: center;
+    gap: 0;
+    min-width: 0;
+  }
+  .arrow {
+    display: grid;
+    place-items: center;
+    color: var(--quiet);
+  }
+  .arrow .glyph { width: 18px; height: 18px; }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: 67px;
+    padding: 6px 8px 2px;
+    border-radius: 12px;
+    background: var(--fill);
+    cursor: text;
+    transition: box-shadow 140ms ease-out;
+  }
+  .field:focus-within { box-shadow: inset 0 0 0 2px var(--key); }
+  .field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 15px;
+    letter-spacing: -0.01em;
+    color: var(--quiet);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .field-label .code {
+    margin-left: 3px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .03em;
+    opacity: .78;
+  }
+  .field.krw .field-label { text-align: right; }
+  .field.fx .field-label { text-align: left; }
+
+  .amt-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 44px;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    caret-color: var(--key);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .field.krw .amt-input { text-align: right; }
+  .field.fx .amt-input { text-align: left; }
+  .amt-input::placeholder { color: var(--faint); font-weight: 700; opacity: 1; }
+  .amt-input:focus { outline: none; }
+
+  /* ── 출처 ── */
+  .foot { margin-top: 12px; padding: 0 4px; }
+  .source {
+    display: block;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--quiet);
+  }
+  .source.warn { color: var(--amber); }
+
+  /* ── 토스트 ── */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    z-index: 10;
+    max-width: calc(100vw - 32px);
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--key);
+    color: var(--on-key);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 8px);
+    box-shadow: 0 8px 28px rgb(0 0 0 / .14);
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ── 넓은 화면 ── */
+  @media (min-width: 760px) {
+    .app {
+      max-width: 600px;
+      padding: 28px 24px 44px;
+    }
+    .top { height: 48px; margin-bottom: 14px; }
+    .top h1 { font-size: 20px; }
+    .cards { gap: 14px; }
+    .card { padding: 0 12px 14px 16px; }
+    .card-title h2 { font-size: 16px; }
+    .rate { font-size: 13px; }
+    .pair { grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr); }
+    .field { min-height: 74px; padding: 8px 12px 4px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 1ms !important;
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- 아이콘 심볼 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="glyph-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="1 4 1 10 7 10"></polyline>
+    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+  </symbol>
+  <symbol id="glyph-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="5" y1="12" x2="19" y2="12"></line>
+    <polyline points="12 5 19 12 12 19"></polyline>
+  </symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="18" y1="6" x2="6" y2="18"></line>
+    <line x1="6" y1="6" x2="18" y2="18"></line>
+  </symbol>
+</svg>
+
+<main class="app">
+  <header class="top">
+    <h1>환율 계산기</h1>
+    <div class="top-actions">
+      <button class="icon-btn" id="refreshBtn" type="button" aria-label="환율 새로고침">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="cards" id="cards" aria-label="통화별 독립 환율 계산 카드">
+
+    <!-- ── 중국 위안 ── -->
+    <article class="card" data-code="CNY" aria-label="중국 위안 계산">
+      <header class="card-head">
+        <div class="card-title">
+          <h2>중국 위안</h2>
+          <span class="rate" data-rate></span>
+        </div>
+        <button class="clear-btn" type="button" aria-label="중국 위안 카드 비우기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </header>
+      <div class="pair">
+        <label class="field krw" for="inp-CNY-krw">
+          <span class="field-label">한국 원 <span class="code">KRW</span></span>
+          <input class="amt-input" id="inp-CNY-krw" data-side="krw" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="0" aria-label="중국 위안 카드 한국 원 금액">
+        </label>
+        <span class="arrow" aria-hidden="true"><svg class="glyph"><use href="#glyph-arrow-right"></use></svg></span>
+        <label class="field fx" for="inp-CNY-fx">
+          <span class="field-label">중국 위안 <span class="code">CNY</span></span>
+          <input class="amt-input" id="inp-CNY-fx" data-side="fx" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="0" aria-label="중국 위안 카드 위안 금액">
+        </label>
+      </div>
+    </article>
+
+    <!-- ── 일본 엔 ── -->
+    <article class="card" data-code="JPY" aria-label="일본 엔 계산">
+      <header class="card-head">
+        <div class="card-title">
+          <h2>일본 엔</h2>
+          <span class="rate" data-rate></span>
+        </div>
+        <button class="clear-btn" type="button" aria-label="일본 엔 카드 비우기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </header>
+      <div class="pair">
+        <label class="field krw" for="inp-JPY-krw">
+          <span class="field-label">한국 원 <span class="code">KRW</span></span>
+          <input class="amt-input" id="inp-JPY-krw" data-side="krw" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="0" aria-label="일본 엔 카드 한국 원 금액">
+        </label>
+        <span class="arrow" aria-hidden="true"><svg class="glyph"><use href="#glyph-arrow-right"></use></svg></span>
+        <label class="field fx" for="inp-JPY-fx">
+          <span class="field-label">일본 엔 <span class="code">JPY</span></span>
+          <input class="amt-input" id="inp-JPY-fx" data-side="fx" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="0" aria-label="일본 엔 카드 엔 금액">
+        </label>
+      </div>
+    </article>
+
+    <!-- ── 베트남 동 ── -->
+    <article class="card" data-code="VND" aria-label="베트남 동 계산">
+      <header class="card-head">
+        <div class="card-title">
+          <h2>베트남 동</h2>
+          <span class="rate" data-rate></span>
+        </div>
+        <button class="clear-btn" type="button" aria-label="베트남 동 카드 비우기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </header>
+      <div class="pair">
+        <label class="field krw" for="inp-VND-krw">
+          <span class="field-label">한국 원 <span class="code">KRW</span></span>
+          <input class="amt-input" id="inp-VND-krw" data-side="krw" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="0" aria-label="베트남 동 카드 한국 원 금액">
+        </label>
+        <span class="arrow" aria-hidden="true"><svg class="glyph"><use href="#glyph-arrow-right"></use></svg></span>
+        <label class="field fx" for="inp-VND-fx">
+          <span class="field-label">베트남 동 <span class="code">VND</span></span>
+          <input class="amt-input" id="inp-VND-fx" data-side="fx" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="0" aria-label="베트남 동 카드 동 금액">
+        </label>
+      </div>
+    </article>
+
+  </section>
+
+  <div class="foot">
+    <span class="source" id="sourceLine"></span>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // 화면 순서: 중국 위안 → 일본 엔 → 베트남 동 (각 카드는 서로 완전히 독립)
+  var FX_CODES = ['CNY', 'JPY', 'VND'];
+  var META = {
+    CNY: { name: '중국 위안', short: '위안', unit: 1 },
+    JPY: { name: '일본 엔', short: '엔', unit: 100 },
+    VND: { name: '베트남 동', short: '동', unit: 100 }
+  };
+
+  // 저장된 값이 없을 때만 처음 보여 주는 예시 (localStorage에는 쓰지 않는다)
+  var DEFAULTS = {
+    CNY: { dir: 'fx', raw: '100' },      // 100 위안 → 원
+    JPY: { dir: 'krw', raw: '30000' },   // 30,000 원 → 엔
+    VND: { dir: 'fx', raw: '500000' }    // 500,000 동 → 원
+  };
+
+  // 브라우저가 환율을 하나도 못 불러왔을 때의 최후 기본값
+  // (open.er-api.com 2026-12-30 00:02 UTC = 12/30 09:02 KST 조회 실측값)
+  var FALLBACK = {
+    source: 'offline',
+    timeText: null,
+    dayText: '2026-12-30 09:02',
+    stale: true,
+    rates: {
+      CNY: { unit: 1, base: 200.040008 },
+      JPY: { unit: 100, base: 818.350696 },
+      VND: { unit: 100, base: 5.129663 }
+    }
+  };
+
+  // 1순위: open.er-api.com (KRW 기준), 2순위: currency-api (jsDelivr)
+  var API_PRIMARY = 'https://open.er-api.com/v6/latest/KRW';
+  var API_BACKUP = 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/krw.json';
+  var FETCH_TIMEOUT = 8000;
+  var CACHE_TTL = 5 * 60 * 1000;
+
+  var LS_CACHE = 'fx_web_cache_v1';
+  var LS_CARD = { CNY: 'fx_card_cny', JPY: 'fx_card_jpy', VND: 'fx_card_vnd' };
+  var MAX_DIGITS = 12;
+  var FONT_MAX = 28;
+  var FONT_MIN = 16;
+
+  var state = {
+    data: null
+  };
+  var cards = {};
+  var toastTimer = null;
+  var refreshing = false;
+  var measurer = null;
+
+  function $(sel) { return document.querySelector(sel); }
+
+  /* ── 데이터 정리 ── */
+  function num(v) {
+    if (v === null || v === undefined || v === '') return null;
+    var n = Number(v);
+    return isFinite(n) ? n : null;
+  }
+
+  function round6(v) {
+    return Math.round(v * 1e6) / 1e6;
+  }
+
+  function normalizeRates(ratesIn) {
+    if (!ratesIn || typeof ratesIn !== 'object') throw new Error('bad');
+    var rates = {};
+    for (var i = 0; i < FX_CODES.length; i++) {
+      var c = FX_CODES[i];
+      var r = ratesIn[c];
+      if (!r) throw new Error('bad');
+      var base = num(r.base);
+      var unit = num(r.unit);
+      if (base === null || base <= 0) throw new Error('bad');
+      if (unit === null || unit <= 0) unit = META[c].unit;
+      rates[c] = { unit: unit, base: base };
+    }
+    return rates;
+  }
+
+  function normalizeData(d) {
+    try {
+      if (!d || typeof d !== 'object') throw new Error('bad');
+      var source = (d.source === 'er-api' || d.source === 'currency-api') ? d.source : 'offline';
+      return {
+        source: source,
+        timeText: d.timeText ? String(d.timeText) : null,
+        dayText: d.dayText ? String(d.dayText) : null,
+        stale: !!d.stale,
+        rates: normalizeRates(d.rates)
+      };
+    } catch (e) {
+      return JSON.parse(JSON.stringify(FALLBACK));
+    }
+  }
+
+  function cloneFallback() {
+    return JSON.parse(JSON.stringify(FALLBACK));
+  }
+
+  /* ── 환율 계산 ── */
+  function ratePerUnit(code, data) {
+    var r = data.rates[code];
+    return r.base / r.unit;
+  }
+
+  function convert(amount, from, to, data) {
+    if (from === to) return amount;
+    if (from === 'KRW') return amount / ratePerUnit(to, data);
+    if (to === 'KRW') return amount * ratePerUnit(from, data);
+    return amount * ratePerUnit(from, data) / ratePerUnit(to, data);
+  }
+
+  /* ── 숫자 포맷 ── */
+  function groupInt(s) {
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function fmtFixed(v, d) {
+    if (!isFinite(v)) return '—';
+    var neg = v < 0;
+    var s = Math.abs(v).toFixed(d);
+    var parts = s.split('.');
+    var out = groupInt(parts[0]);
+    if (parts.length > 1) {
+      var fp = parts[1].replace(/0+$/, '');
+      if (fp) out += '.' + fp;
+    }
+    if (neg && /[1-9]/.test(out)) out = '-' + out;
+    return out;
+  }
+
+  function decimalsFor(code, v) {
+    var a = Math.abs(v);
+    if (code === 'KRW' || code === 'VND') return 0;
+    if (code === 'CNY') return a >= 10000 ? 0 : (a >= 100 ? 1 : 2);
+    if (code === 'JPY') return a >= 100 ? 0 : (a >= 1 ? 1 : 2);
+    return a >= 100 ? 0 : 2;
+  }
+
+  function fmtAmount(code, v) {
+    if (!isFinite(v)) return '—';
+    return fmtFixed(v, decimalsFor(code, v));
+  }
+
+  function fmtRate(v) {
+    if (!isFinite(v)) return '—';
+    var neg = v < 0;
+    var parts = Math.abs(v).toFixed(2).split('.');
+    var out = groupInt(parts[0]) + '.' + parts[1];
+    if (neg && /[1-9]/.test(out)) out = '-' + out;
+    return out;
+  }
+
+  function sourceLabel(d) {
+    if (!d) return '';
+    if (d.source === 'offline') {
+      var when = d.dayText || d.timeText;
+      return '오프라인 · 기본값' + (when ? ' (' + when + ' 기준)' : '');
+    }
+    var head = (d.source === 'er-api') ? 'open.er-api.com' : 'currency-api';
+    var at = '';
+    if (d.source === 'er-api') {
+      at = d.timeText ? ' · ' + d.timeText + ' 기준' : '';
+    } else {
+      at = d.dayText ? ' · ' + d.dayText + ' 기준' : '';
+    }
+    var full = head + at;
+    if (d.stale) return '오프라인 · 저장된 환율 (' + full + ')';
+    return full;
+  }
+
+  /* ── API 응답 → 내부 데이터 ── */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  // unix(초) → 한국 시간 "M/DD HH:MM"
+  function kstTextFromUnix(sec) {
+    if (sec === null || !isFinite(sec) || sec <= 0) return null;
+    var d = new Date(sec * 1000 + 9 * 3600 * 1000);
+    return (d.getUTCMonth() + 1) + '/' + pad2(d.getUTCDate()) + ' ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
+  }
+
+  // open.er-api.com: KRW 1원당 외화 금액 → 1위안 / 100엔 / 100동 당 원
+  function parsePrimary(json) {
+    if (!json || json.result !== 'success' || !json.rates) throw new Error('bad payload');
+    var rates = {};
+    for (var i = 0; i < FX_CODES.length; i++) {
+      var c = FX_CODES[i];
+      var perKrw = num(json.rates[c]);
+      if (perKrw === null || perKrw <= 0) throw new Error('bad rate ' + c);
+      var unit = META[c].unit;
+      rates[c] = { unit: unit, base: round6(unit / perKrw) };
+    }
+    var t = num(json.time_last_update_unix);
+    return {
+      source: 'er-api',
+      timeText: kstTextFromUnix(t),
+      dayText: null,
+      stale: false,
+      rates: rates
+    };
+  }
+
+  // currency-api: krw.cny = 1원당 위안 → 1위안 / 100엔 / 100동 당 원
+  function parseBackup(json) {
+    if (!json || !json.krw) throw new Error('bad payload');
+    var rates = {};
+    for (var i = 0; i < FX_CODES.length; i++) {
+      var c = FX_CODES[i];
+      var perKrw = num(json.krw[c.toLowerCase()]);
+      if (perKrw === null || perKrw <= 0) throw new Error('bad rate ' + c);
+      var unit = META[c].unit;
+      rates[c] = { unit: unit, base: round6(unit / perKrw) };
+    }
+    return {
+      source: 'currency-api',
+      timeText: null,
+      dayText: json.date ? String(json.date) : null,
+      stale: false,
+      rates: rates
+    };
+  }
+
+  function fetchJson(url) {
+    var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = null;
+    var opts = { cache: 'no-store', headers: { 'Accept': 'application/json' } };
+    if (ctl) {
+      opts.signal = ctl.signal;
+      timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, FETCH_TIMEOUT);
+    } else {
+      timer = setTimeout(function () {}, FETCH_TIMEOUT);
+    }
+    return fetch(url, opts).then(function (res) {
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('http ' + res.status);
+      return res.json();
+    }, function (err) {
+      clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function fetchRates() {
+    return fetchJson(API_PRIMARY).then(parsePrimary).catch(function () {
+      return fetchJson(API_BACKUP).then(parseBackup);
+    });
+  }
+
+  /* ── 캐시 (마지막 성공 환율) ── */
+  function readCache() {
+    try {
+      var raw = localStorage.getItem(LS_CACHE);
+      if (!raw) return null;
+      var c = JSON.parse(raw);
+      if (!c || typeof c !== 'object') return null;
+      if (c.source !== 'er-api' && c.source !== 'currency-api') return null;
+      var rates = normalizeRates(c.rates);
+      var fetchedAt = num(c.fetchedAt);
+      return {
+        source: c.source,
+        timeText: c.timeText ? String(c.timeText) : null,
+        dayText: c.dayText ? String(c.dayText) : null,
+        fetchedAt: (fetchedAt && fetchedAt > 0) ? fetchedAt : 0,
+        rates: rates
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveCache(data) {
+    try {
+      localStorage.setItem(LS_CACHE, JSON.stringify({
+        source: data.source,
+        timeText: data.timeText,
+        dayText: data.dayText,
+        fetchedAt: Date.now(),
+        rates: data.rates
+      }));
+    } catch (e) {}
+  }
+
+  function dataFromCache(c, stale) {
+    return {
+      source: c.source,
+      timeText: c.timeText,
+      dayText: c.dayText,
+      stale: !!stale,
+      rates: c.rates
+    };
+  }
+
+  function cacheIsFresh(c) {
+    return !!(c && c.fetchedAt && (Date.now() - c.fetchedAt) < CACHE_TTL);
+  }
+
+  /* ── 입력 문자열 다듬기 · 콤마 포맷 ── */
+  function sanitizeRaw(text) {
+    var s = String(text).replace(/[^0-9.]/g, '');
+    var dot = s.indexOf('.');
+    if (dot !== -1) s = s.slice(0, dot + 1) + s.slice(dot + 1).replace(/\./g, '');
+    if (s.charAt(0) === '.') s = '0' + s;
+    var parts = s.split('.');
+    var ip = parts[0].replace(/^0+(?=\d)/, '');
+    return ip + (parts.length > 1 ? '.' + parts[1] : '');
+  }
+
+  function formatRaw(raw) {
+    if (!raw) return '';
+    var dot = raw.indexOf('.');
+    var ip = dot === -1 ? raw : raw.slice(0, dot);
+    var fp = dot === -1 ? '' : raw.slice(dot);
+    return groupInt(ip) + fp;
+  }
+
+  function parseRaw(raw) {
+    if (!raw) return null;
+    var s = raw;
+    if (s.charAt(s.length - 1) === '.') s = s.slice(0, -1);
+    if (!s) return null;
+    var n = Number(s);
+    return isFinite(n) ? n : null;
+  }
+
+  function caretIndex(oldVal, oldPos, formatted) {
+    var before = oldVal.slice(0, oldPos);
+    var meaningful = (before.match(/[0-9.]/g) || []).length;
+    var idx = 0;
+    var seen = 0;
+    while (idx < formatted.length && seen < meaningful) {
+      if (formatted.charAt(idx) !== ',') seen++;
+      idx++;
+    }
+    return idx;
+  }
+
+  function trimDigits(raw) {
+    while (raw.replace(/[^0-9]/g, '').length > MAX_DIGITS) raw = raw.slice(0, -1);
+    return raw;
+  }
+
+  /* ── 입력칸 글자 크기 자동 맞춤 (최소 16px 유지) ── */
+  function getMeasurer() {
+    if (!measurer) {
+      measurer = document.createElement('span');
+      measurer.setAttribute('aria-hidden', 'true');
+      measurer.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;pointer-events:none;font-weight:800;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;';
+      document.body.appendChild(measurer);
+    }
+    measurer.style.fontFamily = getComputedStyle(document.body).fontFamily || 'Pretendard, sans-serif';
+    return measurer;
+  }
+
+  function fitFont(input) {
+    var text = input.value || input.placeholder || '0';
+    var meas = getMeasurer();
+    meas.textContent = text;
+    var avail = input.clientWidth - 2;
+    var fs = FONT_MAX;
+    while (fs > FONT_MIN) {
+      meas.style.fontSize = fs + 'px';
+      if (meas.offsetWidth <= avail) break;
+      fs--;
+    }
+    input.style.fontSize = fs + 'px';
+  }
+
+  /* ── 카드 하나만 계산·표시 ── */
+  function computeOpposite(c) {
+    var amt = parseRaw(c.raw);
+    if (amt === null) return '';
+    if (amt === 0) return '0';
+    if (c.dir === 'krw') {
+      return fmtAmount(c.code, convert(amt, 'KRW', c.code, state.data));
+    }
+    return fmtAmount('KRW', convert(amt, c.code, 'KRW', state.data));
+  }
+
+  function renderCard(c) {
+    var fromSide = (c.dir === 'krw') ? c.krw : c.fx;
+    var toSide = (c.dir === 'krw') ? c.fx : c.krw;
+
+    var selfTxt = formatRaw(c.raw);
+    if (fromSide.input.value !== selfTxt) fromSide.input.value = selfTxt;
+
+    var outTxt = computeOpposite(c);
+    if (toSide.input.value !== outTxt) toSide.input.value = outTxt;
+
+    fitFont(fromSide.input);
+    fitFont(toSide.input);
+
+    var has = c.raw !== '';
+    c.clearBtn.style.visibility = has ? 'visible' : 'hidden';
+    c.clearBtn.disabled = !has;
+  }
+
+  function renderRates() {
+    var data = state.data;
+
+    for (var i = 0; i < FX_CODES.length; i++) {
+      var code = FX_CODES[i];
+      var c = cards[code];
+      var r = data.rates[code];
+      c.rateEl.textContent = r.unit + META[code].short + ' = ' + fmtRate(r.base) + '원';
+    }
+
+    var sl = $('#sourceLine');
+    sl.textContent = sourceLabel(data);
+    sl.className = 'source' + ((data.stale || data.source === 'offline') ? ' warn' : '');
+  }
+
+  function renderAll() {
+    renderRates();
+    for (var i = 0; i < FX_CODES.length; i++) renderCard(cards[FX_CODES[i]]);
+  }
+
+  /* ── 카드 상태 저장 (사용자가 입력·비울 때만) ── */
+  function saveCard(c) {
+    try {
+      localStorage.setItem(LS_CARD[c.code], JSON.stringify({ dir: c.dir, raw: c.raw }));
+    } catch (e) {}
+  }
+
+  function loadCard(c) {
+    try {
+      var saved = localStorage.getItem(LS_CARD[c.code]);
+      if (!saved) return false;
+      var parsed = JSON.parse(saved);
+      if (!parsed || (parsed.dir !== 'krw' && parsed.dir !== 'fx') || typeof parsed.raw !== 'string') return false;
+      c.dir = parsed.dir;
+      c.raw = trimDigits(sanitizeRaw(parsed.raw));
+      c.typed = true;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* ── 직접 입력 처리 (그 카드만 갱신) ── */
+  function handleInput(c, side, input) {
+    var oldVal = input.value;
+    var oldPos = input.selectionStart;
+    var raw = trimDigits(sanitizeRaw(oldVal));
+
+    c.dir = side;
+    c.raw = raw;
+    c.typed = true;
+    saveCard(c);
+
+    var formatted = formatRaw(raw);
+    input.value = formatted;
+    var pos = caretIndex(oldVal, oldPos, formatted);
+    try { input.setSelectionRange(pos, pos); } catch (e) {}
+
+    renderCard(c);
+  }
+
+  function handleFocus(c, side) {
+    var sideObj = (side === 'krw') ? c.krw : c.fx;
+    // 탭하면 전체가 잡혀 바로 덮어쓸 수 있게 (이미 포커스된 칸을 다시 탭하면 커서 이동은 그대로)
+    setTimeout(function () {
+      if (document.activeElement === sideObj.input) {
+        try { sideObj.input.select(); } catch (e) {}
+      }
+    }, 0);
+  }
+
+  function clearCard(code) {
+    var c = cards[code];
+    c.raw = '';
+    c.typed = true;
+    saveCard(c);
+
+    c.krw.input.value = '';
+    c.fx.input.value = '';
+    renderCard(c);
+
+    var target = (c.dir === 'krw') ? c.krw.input : c.fx.input;
+    try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+  }
+
+  /* ── 토스트 ── */
+  function showToast(text) {
+    var t = $('#toast');
+    t.textContent = text;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1700);
+  }
+
+  /* ── 환율 갱신 ── */
+  // result: 'fresh' | 'stale' | 'fail'
+  function refreshRates(opts) {
+    opts = opts || {};
+    var force = !!opts.force;
+    var silent = !!opts.silent;
+    var cache = readCache();
+
+    if (!force && cacheIsFresh(cache)) {
+      state.data = dataFromCache(cache, false);
+      renderAll();
+      return Promise.resolve('fresh');
+    }
+    if (refreshing) return Promise.resolve('fresh');
+
+    refreshing = true;
+    var btn = $('#refreshBtn');
+    var started = Date.now();
+    if (!silent) {
+      btn.classList.add('spinning');
+      btn.disabled = true;
+    }
+
+    return fetchRates().then(function (data) {
+      saveCache(data);
+      state.data = data;
+      renderAll();
+      return 'fresh';
+    }, function () {
+      if (cache) {
+        state.data = dataFromCache(cache, true);
+        renderAll();
+        return 'stale';
+      }
+      state.data = cloneFallback();
+      renderAll();
+      return 'fail';
+    }).then(function (result) {
+      var finish = function () {
+        if (!silent) {
+          if (result === 'fresh') showToast('최신 환율로 업데이트했어요');
+          else if (result === 'stale') showToast('환율을 불러오지 못해 저장된 값을 보여줘요');
+          else showToast('환율을 불러오지 못했어요');
+        }
+        if (btn) {
+          btn.classList.remove('spinning');
+          btn.disabled = false;
+        }
+        refreshing = false;
+      };
+      if (!silent) {
+        var wait = Math.max(0, 420 - (Date.now() - started));
+        if (wait) setTimeout(finish, wait); else finish();
+      } else {
+        if (btn) {
+          btn.classList.remove('spinning');
+          btn.disabled = false;
+        }
+        refreshing = false;
+      }
+      return result;
+    });
+  }
+
+  /* ── 초기화 ── */
+  function initCard(code) {
+    var el = document.querySelector('.card[data-code="' + code + '"]');
+    var krwField = el.querySelector('.field.krw');
+    var fxField = el.querySelector('.field.fx');
+    var c = {
+      code: code,
+      el: el,
+      dir: DEFAULTS[code].dir,
+      raw: DEFAULTS[code].raw,
+      typed: false,
+      rateEl: el.querySelector('[data-rate]'),
+      clearBtn: el.querySelector('.clear-btn'),
+      krw: { field: krwField, input: krwField.querySelector('.amt-input') },
+      fx: { field: fxField, input: fxField.querySelector('.amt-input') }
+    };
+    loadCard(c);
+    cards[code] = c;
+  }
+
+  function bindEvents() {
+    FX_CODES.forEach(function (code) {
+      var c = cards[code];
+      ['krw', 'fx'].forEach(function (side) {
+        var sideObj = c[side];
+        sideObj.input.addEventListener('focus', function () { handleFocus(c, side); });
+        sideObj.input.addEventListener('input', function () { handleInput(c, side, sideObj.input); });
+      });
+
+      c.clearBtn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      c.clearBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        clearCard(code);
+      });
+    });
+
+    $('#refreshBtn').addEventListener('click', function () {
+      refreshRates({ force: true, silent: false });
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') {
+        var cache = readCache();
+        if (!cacheIsFresh(cache)) refreshRates({ force: false, silent: true });
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      FX_CODES.forEach(function (code) {
+        var c = cards[code];
+        fitFont(c.krw.input);
+        fitFont(c.fx.input);
+      });
+    });
+  }
+
+  function init() {
+    var cache = readCache();
+    state.data = cache ? dataFromCache(cache, false) : normalizeData(cloneFallback());
+
+    FX_CODES.forEach(initCard);
+    bindEvents();
+    renderAll();
+
+    // 첫 레이아웃 뒤 글자 크기 한 번 더 맞춤
+    requestAnimationFrame(function () {
+      FX_CODES.forEach(function (code) {
+        var c = cards[code];
+        fitFont(c.krw.input);
+        fitFont(c.fx.input);
+      });
+    });
+
+    // 캐시가 없거나 5분이 지났으면 조용히 최신 환율 확인
+    refreshRates({ force: false, silent: true });
+  }
+
+  // 테스트에서 쓸 수 있도록 순수 함수 몇 가지를 노출
+  window.__fx = {
+    convert: convert,
+    fmtAmount: fmtAmount,
+    fmtRate: fmtRate,
+    normalizeData: normalizeData,
+    normalizeRates: normalizeRates,
+    sourceLabel: sourceLabel,
+    parsePrimary: parsePrimary,
+    parseBackup: parseBackup,
+    kstTextFromUnix: kstTextFromUnix,
+    sanitizeRaw: sanitizeRaw,
+    formatRaw: formatRaw,
+    parseRaw: parseRaw,
+    ratePerUnit: ratePerUnit,
+    computeOpposite: computeOpposite,
+    readCache: readCache,
+    cacheIsFresh: cacheIsFresh,
+    state: state,
+    cards: cards,
+    clearCard: clearCard,
+    refreshRates: refreshRates,
+    fetchRates: fetchRates,
+    CACHE_TTL: CACHE_TTL,
+    API_PRIMARY: API_PRIMARY,
+    API_BACKUP: API_BACKUP
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
